@@ -1,0 +1,48 @@
+{
+  "signed_attributes": {
+    "format": "DSCV-SIG/1",
+    "algorithm": "RSA-PSS-SHA256",
+    "document": {
+      "filename": "transcript_DU-2023-0457.csv",
+      "size": 349,
+      "sha256": "359711c6215227aed0e2bcbbe29c357ca6a1c7e4fd5aac7135e101941d041693",
+      "version": "v4-final"
+    },
+    "signer": {
+      "key_id": "30079f7327024766",
+      "common_name": "Registrar",
+      "role": "Registrar",
+      "certificate_serial": "055abd3455235230"
+    },
+    "signed_at_utc": "2026-11-27T12:28:12Z"
+  },
+  "signature_b64": "BO8qd95RQz/MEpaP1iN2DdVpTi20PD4L01UobTR5oLHK1/XNkoSW5mvJQI5faKyAoz57Ss7pBwSFW15y/vexWovdqKkRvXHIzBjW9n0sdtlWWuPrR6TLhgm6KGGhc3haRC9vD/dib78Afjsl0eWib5GV50YHit2Fgdp+Pr41ZJKfv1FEty0DhyuT9JhWKHCXka353IU3qw/fkd1mks+HMIky7RLgmrbCEN35rYDkGYihEN3fws9S8U52t9+JzMccIiXHErbz+8PB+jGRpHZdmsRIBA9oS0tOxUyjgssuW4LKNxsH7fomRHSFi7V2OJQ1KFNU/ELe2fZvh94Dw34twOzoT/+02HraJk0prxQO4UE1ITfyg4b1tOu65+y7Iy8dGf2hOAgEx+ur6orpppleD6WXqmxND4oLkDchLFd47gT15a7m+YrbNqOwcQJDVIqTYWI4ICDhEV2VPrXOtMs2Ecw4ZH4jV+plOCb9B+CamchN7Q6FTu/UiIoOuQFScARC",
+  "certificate": {
+    "cert_type": "classroom-certificate",
+    "version": 1,
+    "serial": "055abd3455235230",
+    "subject": {
+      "common_name": "Registrar",
+      "role": "Registrar",
+      "organization": "Demo University"
+    },
+    "subject_key_id": "30079f7327024766",
+    "subject_fingerprint_sha256": "30079f7327024766d159cfb0b3f39a6b0ba24423bab8e5aaf9c1d409b8f06cf8",
+    "subject_public_key_pem": "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA5WoMJzufEcu0Q9gtZKRv\nEaBmMuyDW3n5h7YjvkVs8jv4zHwMhNB+v2pQfsd8YzgnInG57zzK8FwQtYVUXlU+\nwcrZGm8mj901bX4bxNfIIBDKHapj3OQjgm82duIzHNhclC2O00R6XfSyny8SNw59\nj221l6bZXa5dRqnnuqgXvGj02rV2E2kDtSq80FtNHgcx8HBmiMGNZIMcbEGZkS5P\nAV8uvhEqYFnH9q18ThK2g24n+2DnR28PEnijI7tVSu6SLfFdfpR/r7iweJCZKbCz\nEOx8483pTa5b6WP/pfJ0ibG4pdQYpnmo5f9k/pn1PpxIsqTfwUcCV2beUAujKkps\nXShJwsRr8KrdxQCmj68+6VG2zwpstN7luYtDZRcCPmRljn8WlwJQm4Eu4D6qy9Sp\nZ6nndERENnYljMA+ns5WH9urzsHCSLFPoHpYfzT9SIHup6/c8cFm4ag+AuB+pI75\nYn6qrPlx1DC8U5T/Ct7SCxVpGjmWXWqSpUOF3zgbzHzHAgMBAAE=\n-----END PUBLIC KEY-----\n",
+    "issuer": {
+      "common_name": "Examinations Office CA",
+      "organization": "Demo University",
+      "role": "Issuing Certification Authority"
+    },
+    "issuer_key_id": "e8520355b701a28b",
+    "not_before": "2026-11-27T12:28:12Z",
+    "not_after": "2027-11-27T12:28:12Z",
+    "is_ca": false,
+    "key_usage": [
+      "document-signing"
+    ],
+    "signature_algorithm": "RSA-PSS-SHA256",
+    "notice": "CLASSROOM TRUST MODEL - not a real certificate",
+    "signature_b64": "B89ELj20E859If74EfFlgWdJyPuKsYAGuT2mmjb4D98sHjIJy/CrdQZzJrpHlnoppKRB3kAr6UMQntKCE5pPSMu+gVD6tfo3BTuRg0Ag7MIyICiNpn1Q6UYnYaZV/8Zhc66MHlfuS8eci1Ky+c1hZ1q/PWwpri7TRJ3YQAE+jRdVBYLevO7M0Xx+s88Jhb5AeEcgfFlj8x7K5UCcoiRJLcMtkv3puZ0lk/JcNCklsQa5MsGPDEDiFpSxtTdCCHAwdQ4YPApcVpepk2AmlxaXNEfgT8xV0EtzAy5UxEzelpGXZRI1dE/oUINUkL8GeMFTn8f4NVCOAY0WXPW7B1mWhPFVBB8i8KwHthP2GcoC6R8gmJ79goHlGuVTneOQpKcMafhlY/KWnOXgvxIE6Vvp9QrbI6xkLgPpBPBz5CMdixTUZ71G2kH8u/eydnJmsE+KLAJYUQvXqTspFasPwVMu5YS/lR0B5TF7c2K2W60R/LjTN5XszuKutq8WUniEEGLq"
+  }
+}

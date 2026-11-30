@@ -1,0 +1,21 @@
+{
+  "crl_type": "classroom-crl",
+  "issuer": {
+    "common_name": "Examinations Office CA",
+    "organization": "Demo University",
+    "role": "Issuing Certification Authority"
+  },
+  "issuer_key_id": "e8520355b701a28b",
+  "this_update": "2026-11-27T12:28:12Z",
+  "next_update": "2027-11-27T12:28:12Z",
+  "revoked": [
+    {
+      "serial": "bf637246d8ab4a78",
+      "reason": "affiliationChanged",
+      "revoked_at": "2026-11-27T12:28:12Z"
+    }
+  ],
+  "signature_algorithm": "RSA-PSS-SHA256",
+  "notice": "CLASSROOM TRUST MODEL - simulated revocation list",
+  "signature_b64": "cinRJLcvG3D2PLqHjDi2O4Az8z8/oc2fvM0aBB+pVQ+v2h8afT1sEKck8mZpKJU426R51Z255msZoWAoCXI3D4N7UgpLf8UdfGkrEfRopvVTGMH0x/qfF5qIvCkh148HDSCKqzkF07lBbzw4JO1kwfLeN9vjxx32GThcBnaXwSzcoAPwDezq95i3Y4PaZPYcLcHF35EtbyGv4D2Dmh278es7WppSTB+dHv6EcTuMoWYVzHrsSevPXP/UZXexKP//gavhTZBraHK3/mEy7SVqyMulIRpF2kCTWOxbUWee6Vp3k/A/5anlzH1WZOCABfLrK3FpQUNyg9Aq8h8GZp0SU09y87iLCNQgcYy2IAMMOip5F3EMwp4PWBzynrp9lgsn/ZxQEytKlhjuVM8n3wVYhL7SBqMF3cqNPTscENVPVQBg2UFtnMqzxHTr+TQkGScRZTsmaM5pGla1OKi/PNbR0SaDCmWG63IfYsjVoMNqL5jOdHr5Fvr6v02hzKJp7R+d"
+}

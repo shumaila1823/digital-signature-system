@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}DSCV{% endblock %} · Digital Signature & Certificate Verification</title>
+<style>
+:root{--ink:#1d2433;--muted:#5b6475;--line:#d9dee7;--bg:#f6f7f9;--card:#fff;--ok:#11734b;--okbg:#e5f5ee;--bad:#b42318;--badbg:#fdecea;--accent:#1f4e8c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#14213d;color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+header b{font-size:16px;margin-right:auto}header a{color:#cfd8ea;text-decoration:none}header a:hover{color:#fff}
+main{max-width:920px;margin:24px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 8px}h2{font-size:17px;margin:0 0 10px}
+label{display:block;font-weight:600;margin:12px 0 4px}input,select{font:inherit;padding:7px;border:1px solid var(--line);border-radius:6px;width:100%;max-width:460px;background:#fff}
+button{margin-top:16px;background:var(--accent);color:#fff;border:0;border-radius:6px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer}
+.verdict{padding:14px 16px;border-radius:8px;font-weight:700;font-size:18px}
+.ok{background:var(--okbg);color:var(--ok)}.bad{background:var(--badbg);color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.note{color:var(--muted);font-size:13px}.warn{background:#fff7e0;border:1px solid #f0d58a;border-radius:8px;padding:10px 14px;font-size:13px}
+code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:13px;word-break:break-all}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:700}
+</style></head><body>
+<header><b>DSCV · Digital Signature &amp; Certificate Verification</b>
+<a href="/">Home</a><a href="/sign">Sign</a><a href="/verify">Verify</a><a href="/directory">Trusted directory</a><a href="/elgamal">ElGamal</a></header>
+<main>{% block body %}{% endblock %}
+<p class="note">Educational prototype (Introduction to Cryptography, Artifact 2). Certificates are a classroom trust model, not a production PKI.</p></main></body></html>

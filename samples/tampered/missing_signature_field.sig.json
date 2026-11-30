@@ -1,0 +1,47 @@
+{
+  "signed_attributes": {
+    "format": "DSCV-SIG/1",
+    "algorithm": "RSA-PSS-SHA256",
+    "document": {
+      "filename": "exam_notice.txt",
+      "size": 347,
+      "sha256": "660e1873fb0c875bceb1d473ab7450585d1b021d1dfa04906dc69990454a705e",
+      "version": "EX-2026-114"
+    },
+    "signer": {
+      "key_id": "a9cf953135dc92ec",
+      "common_name": "Controller of Examinations",
+      "role": "Controller of Examinations",
+      "certificate_serial": "5c9f1fd969c69bab"
+    },
+    "signed_at_utc": "2026-11-27T12:28:12Z"
+  },
+  "certificate": {
+    "cert_type": "classroom-certificate",
+    "version": 1,
+    "serial": "5c9f1fd969c69bab",
+    "subject": {
+      "common_name": "Controller of Examinations",
+      "role": "Controller of Examinations",
+      "organization": "Demo University"
+    },
+    "subject_key_id": "a9cf953135dc92ec",
+    "subject_fingerprint_sha256": "a9cf953135dc92ec2d0bc6c33c1128325415bd61fa7330077425e496ab1fe2cc",
+    "subject_public_key_pem": "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAv/s4ooUnYGm+suOQBouq\nNK3QusmRR19IHr+oMITchtMCV3BzaWKjR9VHmRlQqs3MqZdQN94q6OCdmAAvs7Yo\nTV0Smsu/PGxlR3L35DtE0M20cGx9uuaunpXiQscQj6QBvjLwdW/wd0ipWwluCw7S\nYTMmIcN7R3ZoDdOaLChRVPFi/Rj3tZo/pBcoV7HZO5VSnjgl47lN5Je97ujRYDC9\nleayZDrqvl9GybLrioHdVlQsylW8ObQD+bdJo7f7LMwHAaa0Pltf9sp+zSdo4mZ9\nZw+SEKTN8b/x/rxlRpxD2DHHoXyPqPUy1GE2lhliZi3D5SdQE6ANhhVARlLNhEXR\nCDIF1z984zlADzob2qTyvOuD/ZVE4nZ7Sv27dIuPz5s4tslWsEEywwNLotGRXMZ0\nHvtXYTMEgF7dcZdur5+VJN9I7oX+aoqjPNvapjEiHHuZxgZUbaBjxTdoV4z2uS//\nmdf6EZu6URmtlrz1GSe4++ikDdhZXY2uLvnmLlzV9E1DAgMBAAE=\n-----END PUBLIC KEY-----\n",
+    "issuer": {
+      "common_name": "Examinations Office CA",
+      "organization": "Demo University",
+      "role": "Issuing Certification Authority"
+    },
+    "issuer_key_id": "e8520355b701a28b",
+    "not_before": "2026-11-27T12:28:12Z",
+    "not_after": "2027-11-27T12:28:12Z",
+    "is_ca": false,
+    "key_usage": [
+      "document-signing"
+    ],
+    "signature_algorithm": "RSA-PSS-SHA256",
+    "notice": "CLASSROOM TRUST MODEL - not a real certificate",
+    "signature_b64": "WaF8/OqZAhZxuBoBn0rJjuKHNcPQ/ERD4SV8Ts3D/UUrAD2BqNHJtQOd4EK1MvdBKLQ0wzeeUaiUirsjeJd+n9S7ifsmjZIq2wgN7xvtpvQLUS++YzC0GNCwiPXF0WolToIWioOCHpZc1DQ83GfijAJHY0OfxeM1o8FQqobI4Y8T6RqdUxPsIUDx6ciKpDeV004N3b5yA/qrQxMfQMUNCaWOM96jVsv5Og9ujH26E/a+s1V/3VnMdpIpC4kJs8i0660HUfi/K1a0q3hm7sjPBbM+mpZb5WLk4hWQcjTJDRLJtvH5PIKijbT/36p25AS7841DyWr8IuvZu+L8wGKW0JHUkESP9MqidevydXKzQMBzr7xNlGNcr0VIZ2qR1Ccs4/xl9J1nS9I8cSoqu3mjVskWjKNetMdue81RRzaHLpbrouXLYCfPTWc+gNhQTRzrKEv7e0lGQWZXT7KbiX7jC0T1BKNpUk5m5F1yHciTmt8FZZlS4tx2Xk7U1dO/vkAp"
+  }
+}

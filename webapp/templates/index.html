@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>Sign and verify official documents</h1>
+<p>An authorised signer signs a document with a private key (RSA-PSS, SHA-256). Anyone holding the document and its detached signature can verify it with the signer's public key, which is bound to the signer's name by a certificate from the classroom CA.</p>
+<ol><li><a href="/sign">Sign</a> a document with one of the sample signer keys (passphrase in README).</li>
+<li><a href="/verify">Verify</a> a document + <code>.sig.json</code> - try changing one character first.</li>
+<li>Inspect the <a href="/directory">trusted directory</a>: pinned root, certificates, revocation list.</li></ol></div>
+<div class="warn">A valid signature shows that the document is unchanged and was signed with a particular private key. It does not by itself prove who pressed the button, their intent, or legal authority - that depends on key enrolment and operational controls.</div>
+{% endblock %}

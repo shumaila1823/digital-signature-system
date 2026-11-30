@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Directory{% endblock %}{% block body %}
+<div class="card"><h1>Trusted directory (classroom trust model)</h1><p class="note">{{ trust_dir }}</p>
+<table><tr><th>Subject</th><th>Issuer</th><th>Serial / key id</th><th>Validity</th><th>Status</th></tr>
+{% for r in rows %}<tr><td><b>{{ r.cert.subject.common_name }}</b><br><span class="note">{{ r.cert.subject.role }}{% if r.cert.is_ca %} · CA{% endif %}</span></td>
+<td>{{ r.cert.issuer.common_name }}</td><td><code>{{ r.cert.serial }}</code><br><code>{{ r.cert.subject_key_id }}</code></td>
+<td class="note">{{ r.cert.not_before[:10] }} → {{ r.cert.not_after[:10] }}</td>
+<td><span class="pill {{ 'ok' if r.status.ok else 'bad' }}">{{ r.status.code }}</span></td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Revocation lists</h2>{% for c in crls %}<p><b>{{ c.issuer.common_name }}</b> · updated {{ c.this_update }} · next {{ c.next_update }}<br>
+{% for e in c.revoked %}<code>{{ e.serial }}</code> revoked {{ e.revoked_at }} ({{ e.reason }})<br>{% else %}<span class="note">no revoked certificates</span>{% endfor %}</p>{% endfor %}</div>
+{% endblock %}

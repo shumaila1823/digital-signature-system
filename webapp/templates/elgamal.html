@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}ElGamal{% endblock %}{% block body %}
+<div class="card"><h1>ElGamal signature - hand-worked example</h1>
+<p>Toy parameters (Stinson, Example 7.1): p = {{ key.params.p }}, α = {{ key.params.alpha }}, private a = {{ key.a }}, public β = α<sup>a</sup> mod p = <b>{{ key.beta }}</b>.</p>
+<p>Sign x = 100 with k = 213: γ = α<sup>k</sup> mod p = <b>{{ sig[0] }}</b>, δ = (x − aγ)k<sup>−1</sup> mod (p−1) = <b>{{ sig[1] }}</b>.</p>
+<p>Verify: β<sup>γ</sup>·γ<sup>δ</sup> mod p = <b>{{ lhs }}</b> and α<sup>x</sup> mod p = <b>{{ rhs }}</b> → {{ 'accept' if lhs == rhs else 'reject' }}.</p>
+<div class="warn">Toy sizes are for learning the algebra only. Re-using k for two messages reveals the private key; run <code>python -m dsigcert elgamal-demo</code> to see the attack.</div></div>
+{% endblock %}

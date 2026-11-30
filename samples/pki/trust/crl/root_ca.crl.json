@@ -1,0 +1,15 @@
+{
+  "crl_type": "classroom-crl",
+  "issuer": {
+    "common_name": "Demo University Classroom Root CA",
+    "organization": "Demo University",
+    "role": "Root Certification Authority"
+  },
+  "issuer_key_id": "cad5a9f52d85fffa",
+  "this_update": "2026-11-27T12:28:10Z",
+  "next_update": "2027-11-27T12:28:10Z",
+  "revoked": [],
+  "signature_algorithm": "RSA-PSS-SHA256",
+  "notice": "CLASSROOM TRUST MODEL - simulated revocation list",
+  "signature_b64": "kmMYzO0z766K0VT6oXUv0L0XkgLHTKnyNVu5v2gYOddK7fuOR7nbaMUpPq5ygAVkZeNG+ZWb0Z4aBMss9MlR20z7620jS4AH4ug5FKJEAKVu//Yq5WbYCWZy3EwMEMv1iDK2TC79F7vqY6F3+Y4iV0yI+wXoD+Lblkp3CQpsr3SwmzXrBXmfETZ1jeGyE0eat6zenmdDWtAXR5P+67tH94vKapFfnNu0ybv65NkJsveixJnNrRfCcookkbxTIoHdoxkBX1Z6c3vhUC4NTOCWbE57pnXqoNFAQOr9U4dBmoKKaWXBue3IQ/VR+YsWRhx2TmL8KY1vk37g8t1aQcM6vmft2Tq7kdiwI+LSclx80ibpZQoDa43DSsy/CoUOImszesAPhsMvjhFHjluxcXYGkOVObcUVCCbcpn8JhdUh2gkgViYxAcQh/P33T9DlyhihZILx/tOk+XcU/bDRWg/cEsHPmd+CVvr8CK3FXeCkxGz4DT9ZrmW8c7uZs5Ff/IvL"
+}

@@ -1,0 +1,48 @@
+{
+  "signed_attributes": {
+    "format": "DSCV-SIG/1",
+    "algorithm": "RSA-PSS-SHA256",
+    "document": {
+      "filename": "exam_notice.txt",
+      "size": 347,
+      "sha256": "660e1873fb0c875bceb1d473ab7450585d1b021d1dfa04906dc69990454a705e",
+      "version": "EX-2026-114"
+    },
+    "signer": {
+      "key_id": "a019a6903dc141d3",
+      "common_name": "Temporary Exam Clerk",
+      "role": "Exam Clerk (contract ended)",
+      "certificate_serial": "523ec6724017c314"
+    },
+    "signed_at_utc": "2025-10-28T12:28:12Z"
+  },
+  "signature_b64": "kJEMFAU08wT6i0ipeWkn1Ch11PlZKggjCCYe32TXmXfYYo6OUUNDRJclyCjtkePpxnB+waJh56kvf3SL3+zjWgKswH7DLduFKT0jaa0Tp3pdHn5my8iVivrDTScWOidng7NRMi63ecSu5VfFU7z+3d19bqJw4q0eaQJxryKAFEpsElLRzYZQGBIvkuJDaten3q8csMdGiQzoyBg/Wj0utWXKW8yOjL9Efrzy+zyg4fcu28Df/ZOTUZAOX1uvDhOi92oKQyWlRqOO57VOivMtjEHTkzFou/bf0aXL/oHxMgTWO/L7VM1Vi9qCHguGTco2n9CYzIJ8/mRIS4tER0jlFPHRHAx6zYe3Fgi/Aw7T2G6sk+kNcY8LpC/mp2zvSe/KWBjw1GSCJSPcvZe/Jhjhh2c4qCbl/F5yQ6s4f9FQZWIzqnliLL6THWLIESsitXBMJxQMjjk1iinD2402dq+SROBlp4D2mMJaH3DgOqR+3nOxUqnlbh//Qr9Yk3Ifh2oE",
+  "certificate": {
+    "cert_type": "classroom-certificate",
+    "version": 1,
+    "serial": "523ec6724017c314",
+    "subject": {
+      "common_name": "Temporary Exam Clerk",
+      "role": "Exam Clerk (contract ended)",
+      "organization": "Demo University"
+    },
+    "subject_key_id": "a019a6903dc141d3",
+    "subject_fingerprint_sha256": "a019a6903dc141d3c603252d18c5ba92545f1b4d74d26f65ad174bd3a51d6dc0",
+    "subject_public_key_pem": "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAvri7VOuOq7jYhIon5kRX\nKtcchAMg8ev4ICOVdaAVk2e2x3iklzBDh0+hE9OiV4QuO0avMGrdfWuUg9Dh57Wg\nR46IXmk4AllVdPCLbpJQ1nspstBkAx14DSh4rz/h9J9Z9dSc6xIHX9y4vRLGfzjO\n+sbOjc6eG7vhdHGSS1HPzzgqcL2YNiEfBlnwFrGTR/MDx5zDpas4YheZgzLMPjAQ\nrb8dFBcxM3jB7OP7hwyMxIzcnBGv7x7WpEl0hEPm34m5wAbBIyAsUt2A7/97XxdZ\nEmg7wJAbm1+qiZRO+c89Mhp1XKL46XUeLdhIDCIQh1CN1amSqnNstytrzv6PzJm4\n80q+m22F1nWomB7W3Uorl/+H4DcDTbwgYNtrw3ToPzjgoIReHi+oRRzETqpMaXRg\nAss3mMuLPoSKG58aYQkAj5hNfkG3YHhzD0VNR4pEqDFY+Rn8ELZkbo7G2HHCYcmH\n/x4EVlbdEuMwvT4btQA/eNniqeHnrjASV8l5idWfb9T3AgMBAAE=\n-----END PUBLIC KEY-----\n",
+    "issuer": {
+      "common_name": "Examinations Office CA",
+      "organization": "Demo University",
+      "role": "Issuing Certification Authority"
+    },
+    "issuer_key_id": "e8520355b701a28b",
+    "not_before": "2025-10-23T12:28:12Z",
+    "not_after": "2025-11-22T12:28:12Z",
+    "is_ca": false,
+    "key_usage": [
+      "document-signing"
+    ],
+    "signature_algorithm": "RSA-PSS-SHA256",
+    "notice": "CLASSROOM TRUST MODEL - not a real certificate",
+    "signature_b64": "YgT1cKtLJQp8b/hmNd+LdUCmUdjQV4dPG1TTy3ud4ozNkAt3YhHw6VePHgHkfBF5JbGiviGB00tjs9ZB8LuNsuVq/09qFAMp96XaPNfrc24Qxrhud1WZdEVBkJQuTlf6a3UZ0a3F/Wj9jIxmxVb21olx1zIrOQh6uRtrjSJPpF9XSsR3fEuFapN7suIg4xeR6LXsC5XvRtehhARb6zG8D2gP660eSFwUFFhyy+qmJ/oKC4zB77dzTDBhsJx0Um4oVROzfMWz46WRHIq1yesMMDEsj2nDXmhodI9n0EvqEy9loTA3akxZz/nFxwhQtQc0LLzUkNX7bMR1DsGo5dr1/3398UXIVC608LM8M7glGJJWutFNeWgPbIZSC2TPYk8ASxsTI0Ccfl4lIZ8xIiCAvRPeOwHd0HoWhJ29xeog6Rjky+RoQQyUmOsaKSXtKqmZ6iPdxVmwswgBCbaIFrKU4C/PwQ/QcMXa5Q3BLV5LrwkbirzOGOY58UxvwG4HLUJI"
+  }
+}

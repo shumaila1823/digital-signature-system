@@ -1,0 +1,4 @@
+Synthetic classroom keys. These passphrases are PUBLIC test values.
+Root CA         : demo-root-ca-pass
+Issuing CA      : demo-issuing-ca-pass
+All signer keys : demo-signer-pass

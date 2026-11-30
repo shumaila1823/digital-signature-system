@@ -1,0 +1,4 @@
+target,trials,rejected,rate_%
+original (control),1,0,0.000
+document 1-bit flip,1000,1000,100.000
+signature 1-bit flip,1000,1000,100.000

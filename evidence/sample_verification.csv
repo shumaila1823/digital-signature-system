@@ -1,0 +1,22 @@
+id,scenario,expected,actual,verdict,outcome,detail
+S01,"Degree certificate PDF, correct signature",VALID,VALID,VALID,PASS,"signed by 'Controller of Examinations' (Controller of Examinations, Demo University); chain verified up to pinned root: Demo University Classroom Root CA <- Examinations Office CA <- Controller of Examinations"
+S02,"Transcript CSV, correct signature",VALID,VALID,VALID,PASS,"signed by 'Registrar' (Registrar, Demo University); chain verified up to pinned root: Demo University Classroom Root CA <- Examinations Office CA <- Registrar"
+S03,"Exam notice TXT, correct signature",VALID,VALID,VALID,PASS,"signed by 'Controller of Examinations' (Controller of Examinations, Demo University); chain verified up to pinned root: Demo University Classroom Root CA <- Examinations Office CA <- Controller of Examinations"
+S04,"Research summary MD, correct signature",VALID,VALID,VALID,PASS,"signed by 'Registrar' (Registrar, Demo University); chain verified up to pinned root: Demo University Classroom Root CA <- Examinations Office CA <- Registrar"
+S05,Notice with one character changed (09:00->08:00),DOCUMENT_MODIFIED,DOCUMENT_MODIFIED,INVALID,PASS,the document bytes differ from the document that was signed
+S06,Transcript with one grade changed (B+->A),DOCUMENT_MODIFIED,DOCUMENT_MODIFIED,INVALID,PASS,the document bytes differ from the document that was signed
+S07,Degree PDF with one bit flipped,DOCUMENT_MODIFIED,DOCUMENT_MODIFIED,INVALID,PASS,the document bytes differ from the document that was signed
+S08,Signature value with one bit flipped,SIGNATURE_INVALID,SIGNATURE_INVALID,INVALID,PASS,signature or signed attributes have been altered (or forged)
+S09,Signed attribute (version) edited without re-signing,SIGNATURE_INVALID,SIGNATURE_INVALID,INVALID,PASS,signature or signed attributes have been altered (or forged)
+S10,Attacker recomputes SHA-256 of modified notice,SIGNATURE_INVALID,SIGNATURE_INVALID,INVALID,PASS,signature or signed attributes have been altered (or forged)
+S11,Verified with an unrelated public key (Registrar's),WRONG_KEY,WRONG_KEY,INVALID,PASS,signature does not verify with the supplied public key
+S12,"Correct key record, no certificate (math only)",VALID_KEY_RECORD,VALID_KEY_RECORD,VALID,PASS,signature valid for key a9cf953135dc92ec labelled 'Controller of Examinations'. The label is only as trustworthy as the way you obtained this record (no certificate checked).
+S13,"Impostor key with copied owner label, not enrolled",UNKNOWN_SIGNER,UNKNOWN_SIGNER,INVALID,PASS,signer's key is not enrolled in the trusted directory
+S14,Impostor embeds a forged certificate,CERT_SIGNATURE_INVALID,CERT_SIGNATURE_INVALID,INVALID,PASS,certificate 5c9f1fd969c69bab has an invalid issuer signature (forged or modified certificate)
+S15,Signer certificate revoked (CRL),CERT_REVOKED,CERT_REVOKED,INVALID,PASS,certificate bf637246d8ab4a78 revoked at 2026-11-27T12:28:12Z (affiliationChanged)
+S16,Signer certificate expired,CERT_EXPIRED,CERT_EXPIRED,INVALID,PASS,certificate 523ec6724017c314 (Temporary Exam Clerk) is outside its validity period 2025-10-23T12:28:12Z .. 2025-11-22T12:28:12Z
+S17,Empty signature file,MALFORMED_SIGNATURE,MALFORMED_SIGNATURE,INVALID,PASS,signature file is empty
+S18,Signature file is not JSON,MALFORMED_SIGNATURE,MALFORMED_SIGNATURE,INVALID,PASS,signature file is not valid JSON (Expecting value)
+S19,Truncated signature file,MALFORMED_SIGNATURE,MALFORMED_SIGNATURE,INVALID,PASS,signature file is not valid JSON (Unterminated string starting at)
+S20,Signature field is not base64,MALFORMED_SIGNATURE,MALFORMED_SIGNATURE,INVALID,PASS,signature is not valid base64 (invalid base64: Only base64 data is allowed)
+S21,Signature field missing,MALFORMED_SIGNATURE,MALFORMED_SIGNATURE,INVALID,PASS,missing 'signature_b64'
