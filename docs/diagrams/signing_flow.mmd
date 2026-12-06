@@ -1,0 +1,13 @@
+flowchart TD
+  A([Start: signer selects document]) --> B[Read exact document bytes]
+  B --> C[h = SHA-256 of document]
+  C --> D["Build signed attributes<br/>format, algorithm, filename, size, h,<br/>version, signer key_id, cert serial, time"]
+  D --> E[Canonical JSON encoding]
+  E --> F[/Enter passphrase/]
+  F --> G{Private key decrypts?}
+  G -- no --> X([Stop: wrong passphrase, nothing signed])
+  G -- yes --> H{Key matches signer certificate?}
+  H -- no --> Y([Stop: key/certificate mismatch])
+  H -- yes --> I["sigma = RSA-PSS-Sign(sk, attributes)<br/>MGF1-SHA256, 32-byte random salt"]
+  I --> J["Write container .sig.json<br/>attributes + base64 sigma + cert copy"]
+  J --> K([Send document + .sig.json])

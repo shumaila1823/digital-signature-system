@@ -1,0 +1,126 @@
+
+========================================================================
+1. Controller of Examinations signs the exam notice (RSA-PSS, SHA-256)
+========================================================================
+signed attributes: {'filename': 'exam_notice.txt', 'size': 347, 'sha256': '660e1873fb0c875bceb1d473ab7450585d1b021d1dfa04906dc69990454a705e', 'version': 'EX-2026-114'}
+signature (first 48 base64 chars): sLNjSNSAgmtzZZNPEVfYlpjYUYv57Flx9Z/prfnX37jjr4XG ...
+
+========================================================================
+2. Verifier checks document + signature against the trusted directory
+========================================================================
+RESULT: VALID  [VALID]
+  signed by 'Controller of Examinations' (Controller of Examinations, Demo University); chain verified up to pinned root: Demo University Classroom Root CA <- Examinations Office CA <- Controller of Examinations
+  Signer claimed : Controller of Examinations (Controller of Examinations), key_id a9cf953135dc92ec
+  Document       : exam_notice.txt version EX-2026-114, 347 bytes
+  Checks:
+   [PASS] Signature container well-formed
+   [PASS] Signer certificate found - trusted directory
+   [PASS] Document SHA-256 matches signed hash
+   [PASS] Verification key id matches signer key id
+   [PASS] RSA-PSS signature verifies
+   [PASS] Certificate chain / validity / revocation - chain verified up to pinned root: Demo University Classroom Root CA <- Examinations Office CA <- Controller of Examinations
+  Note: a valid signature shows integrity and possession of the signing
+  key. It does not by itself prove real-world identity, intent or authority.
+
+========================================================================
+3. Someone changes the exam time 09:00 -> 08:00 (one character)
+========================================================================
+RESULT: INVALID  [DOCUMENT_MODIFIED]
+  the document bytes differ from the document that was signed
+  Signer claimed : Controller of Examinations (Controller of Examinations), key_id a9cf953135dc92ec
+  Document       : exam_notice.txt version EX-2026-114, 347 bytes
+  Checks:
+   [PASS] Signature container well-formed
+   [PASS] Signer certificate found - trusted directory
+   [FAIL] Document SHA-256 matches signed hash - signed 660e1873fb0c875b..., actual d0b673599130d7c1...
+   [PASS] Verification key id matches signer key id
+   [PASS] RSA-PSS signature verifies
+  Note: a valid signature shows integrity and possession of the signing
+  key. It does not by itself prove real-world identity, intent or authority.
+
+========================================================================
+4. One bit of the signature is flipped
+========================================================================
+RESULT: INVALID  [SIGNATURE_INVALID]
+  signature or signed attributes have been altered (or forged)
+  Signer claimed : Controller of Examinations (Controller of Examinations), key_id a9cf953135dc92ec
+  Document       : exam_notice.txt version EX-2026-114, 347 bytes
+  Checks:
+   [PASS] Signature container well-formed
+   [PASS] Signer certificate found - trusted directory
+   [PASS] Document SHA-256 matches signed hash
+   [PASS] Verification key id matches signer key id
+   [FAIL] RSA-PSS signature verifies
+  Note: a valid signature shows integrity and possession of the signing
+  key. It does not by itself prove real-world identity, intent or authority.
+
+========================================================================
+5. Verification with the WRONG public key (Registrar's record)
+========================================================================
+RESULT: INVALID  [WRONG_KEY]
+  signature does not verify with the supplied public key
+  Signer claimed : Controller of Examinations (Controller of Examinations), key_id a9cf953135dc92ec
+  Document       : exam_notice.txt version EX-2026-114, 347 bytes
+  Checks:
+   [PASS] Signature container well-formed
+   [PASS] Document SHA-256 matches signed hash
+   [FAIL] Verification key id matches signer key id - signature names a9cf953135dc92ec, key supplied is 30079f7327024766
+   [FAIL] RSA-PSS signature verifies
+  Note: a valid signature shows integrity and possession of the signing
+  key. It does not by itself prove real-world identity, intent or authority.
+
+========================================================================
+6. Impostor: own key, but a record that copies the Controller's name
+========================================================================
+-> with ONLY the impostor's self-made record, maths says:
+RESULT: VALID  [VALID_KEY_RECORD]
+  signature valid for key 6583cc5b4bf9ba70 labelled 'Controller of Examinations'. The label is only as trustworthy as the way you obtained this record (no certificate checked).
+  Signer claimed : Controller of Examinations (Controller of Examinations), key_id 6583cc5b4bf9ba70
+  Document       : exam_notice.txt version v1, 347 bytes
+  Checks:
+   [PASS] Signature container well-formed
+   [PASS] Document SHA-256 matches signed hash
+   [PASS] Verification key id matches signer key id
+   [PASS] RSA-PSS signature verifies
+  Note: a valid signature shows integrity and possession of the signing
+  key. It does not by itself prove real-world identity, intent or authority.
+
+-> with the trusted directory (certificates):
+RESULT: INVALID  [UNKNOWN_SIGNER]
+  signer's key is not enrolled in the trusted directory
+  Signer claimed : Controller of Examinations (Controller of Examinations), key_id 6583cc5b4bf9ba70
+  Document       : exam_notice.txt version v1, 347 bytes
+  Checks:
+   [PASS] Signature container well-formed
+   [FAIL] Signer certificate found - no certificate for key id 6583cc5b4bf9ba70
+  Note: a valid signature shows integrity and possession of the signing
+  key. It does not by itself prove real-world identity, intent or authority.
+
+========================================================================
+7. Signer whose certificate was revoked
+========================================================================
+RESULT: INVALID  [CERT_REVOKED]
+  certificate bf637246d8ab4a78 revoked at 2026-11-27T12:28:12Z (affiliationChanged)
+  Signer claimed : Former Deputy Registrar (Deputy Registrar (left office)), key_id 7ef8fff3f68dd68b
+  Document       : exam_notice.txt version EX-2026-114, 347 bytes
+  Checks:
+   [PASS] Signature container well-formed
+   [PASS] Signer certificate found - trusted directory
+   [PASS] Document SHA-256 matches signed hash
+   [PASS] Verification key id matches signer key id
+   [PASS] RSA-PSS signature verifies
+   [FAIL] Certificate chain / validity / revocation - certificate bf637246d8ab4a78 revoked at 2026-11-27T12:28:12Z (affiliationChanged)
+  Note: a valid signature shows integrity and possession of the signing
+  key. It does not by itself prove real-world identity, intent or authority.
+
+========================================================================
+8. Missing / malformed signature file
+========================================================================
+RESULT: INVALID  [MALFORMED_SIGNATURE]
+  signature file is empty
+  Checks:
+   [FAIL] Signature container well-formed - signature file is empty
+  Note: a valid signature shows integrity and possession of the signing
+  key. It does not by itself prove real-world identity, intent or authority.
+
+Demo complete. Run 'python -m dsigcert elgamal-demo' for the ElGamal comparison and k-reuse attack.

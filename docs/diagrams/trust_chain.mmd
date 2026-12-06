@@ -1,0 +1,14 @@
+flowchart TD
+  R["Demo University Classroom Root CA<br/>trust anchor, pinned by verifier<br/>usage: cert-signing, crl-signing"]
+  I["Examinations Office CA<br/>issued by Root<br/>usage: cert-signing, crl-signing"]
+  E1["Controller of Examinations<br/>usage: document-signing<br/>status: valid"]
+  E2["Registrar<br/>status: valid"]
+  E3["Former Deputy Registrar<br/>status: REVOKED via CRL"]
+  E4["Temporary Exam Clerk<br/>status: EXPIRED"]
+  X["Impostor key, same name label<br/>NOT certified -> UNKNOWN_SIGNER"]
+  R --> I
+  I --> E1
+  I --> E2
+  I --> E3
+  I --> E4
+  X -.-x I

@@ -1,0 +1,5 @@
+scheme,keygen_ms,sign_ms,verify_ms,signature_bytes
+RSA-PSS-2048,27.562,0.344,0.029,256
+RSA-PSS-3072,102.589,0.923,0.049,384
+RSA-PSS-4096,434.286,2.008,0.089,512
+ElGamal-2048 (pure Python),20.638,22.630,51.808,512

@@ -1,0 +1,20 @@
+{
+  "signed_attributes": {
+    "format": "DSCV-SIG/1",
+    "algorithm": "RSA-PSS-SHA256",
+    "document": {
+      "filename": "transcript_DU-2023-0457.csv",
+      "size": 349,
+      "sha256": "359711c6215227aed0e2bcbbe29c357ca6a1c7e4fd5aac7135e101941d041693",
+      "version": "v1"
+    },
+    "signer": {
+      "key_id": "6583cc5b4bf9ba70",
+      "common_name": "Controller of Examinations",
+      "role": "Controller of Examinations",
+      "certificate_serial": null
+    },
+    "signed_at_utc": "2026-11-27T12:28:12Z"
+  },
+  "signature_b64": "aTbkRnOQN10hbYtMA5enOQPS6PdITKtDY0DbwryIHOfmwev8/qc+279obv5INsNznF1uBXtuJ73cpWeQp2bRyAl9ZRE+N9/Kv+SEvUh33y3UmPikO5E3e5AX/oJ8+c23+Sm7SSTiNccZgmssmq6itAPtBl2TU2YShiKog0IrfiB1/hOtUY80XEYlAxKxdY0sdbyB1CpCheoznmRXC/fiDPr/6R97FgA/5VyngoWJI0CuSQoKS2Zfo+qxkhGL3LSJttmgcJ40QkRvC5HJsRA3kWUBG2yvsJLcpHvmPxdrfCcqw0dJDiVuE5n2E+o1W4LljfoWzW95bEKXe3LBYFxtLijscyZEhAlyhzK52KjZaOnN8+YlaHKscG4cb5M9N5yWx+QvPqfuvBLFX2A92ZsIlxYEaDLlLKf1o2ZerGtpVeIQlWh6881aRGgMoN7TAhk0+nmIki55ENG5vpzKp/gGbx0ZXvB882+yuzkfYEk73eAER47trOxgTrTcbkTqYWA3"
+}

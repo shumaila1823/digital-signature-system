@@ -1,0 +1,20 @@
+flowchart TB
+  subgraph CA["Classroom CA side (offline)"]
+    R["Root CA<br/>self-signed, 10 yr"] -->|signs cert| I["Issuing CA<br/>Examinations Office"]
+    I -->|signs cert + CRL| C["Signer certificates<br/>+ revocation list"]
+  end
+  subgraph S["Signer workstation"]
+    K["Encrypted private key<br/>PKCS#8, passphrase, 0600"] --> SG["Sign module<br/>SHA-256 + RSA-PSS"]
+    D1["Document<br/>PDF / CSV / TXT"] --> SG
+    SG --> SIG["Detached signature<br/>.sig.json"]
+  end
+  subgraph V["Verifier (anyone)"]
+    T["Trusted directory<br/>pinned root, certs, CRL"] --> VF
+    D2["Received document"] --> VF["Verify module"]
+    SIG2["Received .sig.json"] --> VF
+    VF --> OUT{"VALID / INVALID<br/>+ reason code"}
+  end
+  C -. published .-> T
+  C -. issued to .-> S
+  SIG -- sent with document --> SIG2
+  D1 -- sent --> D2

@@ -1,0 +1,5 @@
+cryptography>=41.0     # RSA-PSS, SHA-256, encrypted PKCS#8 keys (https://cryptography.io/)
+flask>=2.3             # optional web interface (webapp/app.py)
+pytest>=7.0            # test suite
+matplotlib>=3.7        # experiments/run_experiments.py plots
+reportlab>=4.0         # only needed to regenerate the sample PDF (scripts/build_samples.py)

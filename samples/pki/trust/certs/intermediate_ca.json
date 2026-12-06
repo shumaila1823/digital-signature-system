@@ -1,0 +1,29 @@
+{
+  "cert_type": "classroom-certificate",
+  "version": 1,
+  "serial": "caf52852ea5185ee",
+  "subject": {
+    "common_name": "Examinations Office CA",
+    "organization": "Demo University",
+    "role": "Issuing Certification Authority"
+  },
+  "subject_key_id": "e8520355b701a28b",
+  "subject_fingerprint_sha256": "e8520355b701a28bbc9087bbba873aae22b04ca41006655d432285a06d83534d",
+  "subject_public_key_pem": "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAlaPv3t+6GZq5NUzpA6Z2\n3CQG9SnQQxXkN8B9N2XI3Gm7fC6PWJnZ8nNVjMuPoNla5cqkIbmjDnR5wCSj7oNR\nJ8XI7pFKi2mgoSjrzzETz/Q0CESrqLF2jNz8XZ3S3pd8Q00mJHNpk6SoOn42Myoa\nRUs7kUrWM5dsa2CxqQ6peR2203puj4jaIuBhDzLAWus1u7wo8HuGbCV/Em2gQTuY\n7UAqvY4PRgTFdu/A/NdMkTm0NrsxFIVIvEyE+msxLbqWDDxxsYBB5JcjnKd1eiBy\nufnuHJMKnhslxRG5miRdrjN8xOatPBocEaYNh21pa1fwWOWaxt8GFHqbQVv1rRxk\nJpbgWgkThYNpcf46f3dTJ2r2Ut59CVMzRJpJe/0Gscu2pwSHjTNNwCmoFKfx3M8M\nclMB9qsvNfCcLK4/jX50i414Ijeih3CaojtMpOdcVRaENUOfUrPRXBDdYEyxjfCu\nlLBlmgOLSf7/kFNVeWtQlirUzV4rtfMJgwwM0fDmNoOrAgMBAAE=\n-----END PUBLIC KEY-----\n",
+  "issuer": {
+    "common_name": "Demo University Classroom Root CA",
+    "organization": "Demo University",
+    "role": "Root Certification Authority"
+  },
+  "issuer_key_id": "cad5a9f52d85fffa",
+  "not_before": "2026-11-27T12:28:10Z",
+  "not_after": "2031-11-26T12:28:10Z",
+  "is_ca": true,
+  "key_usage": [
+    "cert-signing",
+    "crl-signing"
+  ],
+  "signature_algorithm": "RSA-PSS-SHA256",
+  "notice": "CLASSROOM TRUST MODEL - not a real certificate",
+  "signature_b64": "JuexkUT0tuOALqgXjq7Yihr+JQc7EPBxqplmS756PmKfgAxK+q/dpINyl//n4bBvw1NwL0d2WKpy2NpgfVUW/acVfjyH0Ze6OoEPx7EBuMrh9n2NiwMQ2YXUOKHMHn2AhxFvDUxYLpYPi6zoK6V7GYJLlTsWFZ9NfwMOD0aU0CL1vIQo+XJIs8NLaTirzKjO16A/Z0e323bMnFsvsMWgcDddDEhc0XSV4hYW8Bb6BZEEAnVlZ94CsnMDEUsd0ajNkqa3PW3v5JKVXX+7Td4rsHh7fe6qk0i9WShFeRtSj7dcFh+nNbYHtYc3Lc3t1EiAKQuxqU2ZAwNWZQN/rk6ZFYEPuWfRSe/WitKrN1udIQY2wWWwm4kDc/KPGEnT1NYii4v1fu7HiMvFgkrn8tFS5JtVTAl42ZFUSTdPGy3yzXelL6Ow5UmcYXyTwJ8UgqMZmaR8HBkm0Q8a2oyUPANJyhaBAm0JkRACuMRIazT+Qdc+ng4Hy64qkp3B5HAROT5p"
+}

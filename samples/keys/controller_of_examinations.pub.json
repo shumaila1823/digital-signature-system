@@ -1,0 +1,12 @@
+{
+  "record_type": "public-key-record",
+  "key_id": "a9cf953135dc92ec",
+  "fingerprint_sha256": "a9cf953135dc92ec2d0bc6c33c1128325415bd61fa7330077425e496ab1fe2cc",
+  "owner": "Controller of Examinations",
+  "role": "Controller of Examinations",
+  "organization": "Demo University",
+  "algorithm": "RSA-PSS-SHA256",
+  "key_size": 3072,
+  "created_utc": "2026-11-27T12:28:11Z",
+  "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAv/s4ooUnYGm+suOQBouq\nNK3QusmRR19IHr+oMITchtMCV3BzaWKjR9VHmRlQqs3MqZdQN94q6OCdmAAvs7Yo\nTV0Smsu/PGxlR3L35DtE0M20cGx9uuaunpXiQscQj6QBvjLwdW/wd0ipWwluCw7S\nYTMmIcN7R3ZoDdOaLChRVPFi/Rj3tZo/pBcoV7HZO5VSnjgl47lN5Je97ujRYDC9\nleayZDrqvl9GybLrioHdVlQsylW8ObQD+bdJo7f7LMwHAaa0Pltf9sp+zSdo4mZ9\nZw+SEKTN8b/x/rxlRpxD2DHHoXyPqPUy1GE2lhliZi3D5SdQE6ANhhVARlLNhEXR\nCDIF1z984zlADzob2qTyvOuD/ZVE4nZ7Sv27dIuPz5s4tslWsEEywwNLotGRXMZ0\nHvtXYTMEgF7dcZdur5+VJN9I7oX+aoqjPNvapjEiHHuZxgZUbaBjxTdoV4z2uS//\nmdf6EZu6URmtlrz1GSe4++ikDdhZXY2uLvnmLlzV9E1DAgMBAAE=\n-----END PUBLIC KEY-----\n"
+}

@@ -1,0 +1,12 @@
+{
+  "revoked": {
+    "cad5a9f52d85fffa": [],
+    "e8520355b701a28b": [
+      {
+        "serial": "bf637246d8ab4a78",
+        "reason": "affiliationChanged",
+        "revoked_at": "2026-11-27T12:28:12Z"
+      }
+    ]
+  }
+}

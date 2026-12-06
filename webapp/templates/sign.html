@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Sign{% endblock %}{% block body %}
+<div class="card"><h1>Sign a document</h1>
+<div class="what"><b>What the server does:</b> hashes your file with SHA-256, builds the signed attributes, turns them into canonical JSON bytes and signs them with RSA-PSS. Want to see each value? Use the <a href="/lab">Live lab</a>.</div>
+<form method="post" enctype="multipart/form-data">
+<label>Document</label><input type="file" name="document">
+<label>Signer</label><select name="signer">{% for s in signers %}<option value="{{ s.id }}">{{ s.owner }} - {{ s.role }}{% if not s.cert %} (no certificate){% endif %}</option>{% endfor %}</select>
+<label>Private-key passphrase</label><input type="password" name="passphrase" autocomplete="off">
+<label>Document version identifier</label><input name="version" value="v1">
+<button>Sign and download .sig.json</button></form>
+<p class="note">The private key stays on the server side in an encrypted PEM file; only the detached signature is returned.</p></div>
+{% if error %}<div class="card bad">{{ error }}</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,12 @@
+== ElGamal signature (EDUCATIONAL) - Stinson Example 7.1 ==
+p=467, alpha=2, a=127, beta=alpha^a mod p=132
+sign x=100 with k=213 -> gamma=29, delta=51
+verify beta^gamma*gamma^delta = 189, alpha^x = 189 -> True
+
+== 2048-bit group (RFC 3526) with SHA-256 ==
+valid signature verifies : True
+modified message verifies: False
+
+== Attack: re-using k for two messages ==
+private key recovered    : True (beta = alpha^a_recovered mod p)
+forged signature verifies: True

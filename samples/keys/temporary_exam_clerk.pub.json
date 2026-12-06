@@ -1,0 +1,12 @@
+{
+  "record_type": "public-key-record",
+  "key_id": "a019a6903dc141d3",
+  "fingerprint_sha256": "a019a6903dc141d3c603252d18c5ba92545f1b4d74d26f65ad174bd3a51d6dc0",
+  "owner": "Temporary Exam Clerk",
+  "role": "Exam Clerk (contract ended)",
+  "organization": "Demo University",
+  "algorithm": "RSA-PSS-SHA256",
+  "key_size": 3072,
+  "created_utc": "2026-11-27T12:28:11Z",
+  "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAvri7VOuOq7jYhIon5kRX\nKtcchAMg8ev4ICOVdaAVk2e2x3iklzBDh0+hE9OiV4QuO0avMGrdfWuUg9Dh57Wg\nR46IXmk4AllVdPCLbpJQ1nspstBkAx14DSh4rz/h9J9Z9dSc6xIHX9y4vRLGfzjO\n+sbOjc6eG7vhdHGSS1HPzzgqcL2YNiEfBlnwFrGTR/MDx5zDpas4YheZgzLMPjAQ\nrb8dFBcxM3jB7OP7hwyMxIzcnBGv7x7WpEl0hEPm34m5wAbBIyAsUt2A7/97XxdZ\nEmg7wJAbm1+qiZRO+c89Mhp1XKL46XUeLdhIDCIQh1CN1amSqnNstytrzv6PzJm4\n80q+m22F1nWomB7W3Uorl/+H4DcDTbwgYNtrw3ToPzjgoIReHi+oRRzETqpMaXRg\nAss3mMuLPoSKG58aYQkAj5hNfkG3YHhzD0VNR4pEqDFY+Rn8ELZkbo7G2HHCYcmH\n/x4EVlbdEuMwvT4btQA/eNniqeHnrjASV8l5idWfb9T3AgMBAAE=\n-----END PUBLIC KEY-----\n"
+}

@@ -1,0 +1,48 @@
+{
+  "signed_attributes": {
+    "format": "DSCV-SIG/1",
+    "algorithm": "RSA-PSS-SHA256",
+    "document": {
+      "filename": "exam_notice.txt",
+      "size": 347,
+      "sha256": "660e1873fb0c875bceb1d473ab7450585d1b021d1dfa04906dc69990454a705e",
+      "version": "EX-2026-114"
+    },
+    "signer": {
+      "key_id": "7ef8fff3f68dd68b",
+      "common_name": "Former Deputy Registrar",
+      "role": "Deputy Registrar (left office)",
+      "certificate_serial": "bf637246d8ab4a78"
+    },
+    "signed_at_utc": "2026-11-27T12:28:12Z"
+  },
+  "signature_b64": "KkpRKO74Z9YhXELMFCTWZURRLD7pMBTbpeOrCL0PGmI3vxJHLyEcmwTANnOxriN5A7i4rgeCYViKx8gEv2Z56GG3yJfVvNDP9t59YAZRmN/KV5LmJ/k1HZpaWd0SNJt81PhESqneApx3x8fLfer68GAzvXKlriKYDiQuRmzWUCEui7uVfJ02W3x3PRHPkJzcbfaCqm1LuepvtH75IZVSY4XCvVZROmD+MSJRzBM58EEvHlcdGcRERQRYL2LWoMXVky4uHNJNg4oSvVO7XVxynUFHdu3xujkNzgDV2mD16r6nl/0IdIqlP0ARGhYkoMgZoiZO4/Lu4PiFF9GKzXnE1YmfjIB0bYYEJ/M64G+NqUqCq9upOzj68mFCPtmhXPLA1iOYOawXmhWQu7MkHoXywtVJRop793qEotxT+Ywx3/GX5xbumF7iqlwv1ZWekpdWJ1MXC4pcjLxr2whVDjHhzFuPWD3Jsa0mWdcNS84/Nrc6CqDPv7DUcPMSZDoi+R3B",
+  "certificate": {
+    "cert_type": "classroom-certificate",
+    "version": 1,
+    "serial": "bf637246d8ab4a78",
+    "subject": {
+      "common_name": "Former Deputy Registrar",
+      "role": "Deputy Registrar (left office)",
+      "organization": "Demo University"
+    },
+    "subject_key_id": "7ef8fff3f68dd68b",
+    "subject_fingerprint_sha256": "7ef8fff3f68dd68bf715e565aaedcd83b2b6595494c878dedd55c7950965ab70",
+    "subject_public_key_pem": "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAl5UcK6wPh9LnnBYLpzw9\nRw+JIBB5IAMtcbmqPfD2lAAi98onmswr5oOyPSdqvjYCGuAX+vPTfu/3A76D6xa/\niA3HcW6YaH3EbQzaV38pdJC948hNVljl38As+bqjYWPmr6qQ+NbPXRCGjzEoh4m1\nYynbSI2QJmJWSXTvBpJvii5fMAFEniOtuU7e+UQ78BrXDehYyGrgWoKcpwDPNY+g\netDM+m8EjLMgu79UwMou0cciVWWoCyWfrNAMKx/IdE9Xq1wjePrRaTuhcR/79wnr\nTQTPafjZ3QzLs7rEJ8mHnX/MRE9d1Yr6jl/zafYaHVL3MSHeV/4yNy2z/QBzN6zf\n9SH4vziJWH1sPaHa2UgYO9R6/3gp5a8PcjFJ559La3VV4ELuSVUpcw0qfSSPLUDW\nxPgQPcuttQVUaJNLkWtF87B3rbQ8STTeoMxKTYyZsyOUN45DPqXVZsrkdbZK03xl\nsXuB77W5rxlEiuf4i+U+mt1D27A34S5dFU8DL/cJPGT9AgMBAAE=\n-----END PUBLIC KEY-----\n",
+    "issuer": {
+      "common_name": "Examinations Office CA",
+      "organization": "Demo University",
+      "role": "Issuing Certification Authority"
+    },
+    "issuer_key_id": "e8520355b701a28b",
+    "not_before": "2026-11-27T12:28:12Z",
+    "not_after": "2027-11-27T12:28:12Z",
+    "is_ca": false,
+    "key_usage": [
+      "document-signing"
+    ],
+    "signature_algorithm": "RSA-PSS-SHA256",
+    "notice": "CLASSROOM TRUST MODEL - not a real certificate",
+    "signature_b64": "IZrniS32JjXUGYC3/dIu4kjxQfDUglKNBmjHZTFRx9B0Cn8d5pSaTQBfqLBui5DYKGVikXexIhcFVZ0nnKKBEdnSDYZJxtta89xICs8hHzPB5Axgs27XMJspC1To/IycyMwqWEU8qvvA264xCTJB7UrXGBLnb2JjugDouQtWPeVuN0afbjBfbUsid8wuClap5FLrKwktlzPK/qY4C+X8B/CYZVhGIudyWbL5qTldzybCDr5xvUeAvTRxLt3WUsrwrFuJvgw9+8+fd5bg1eMPveZh5OrhD6P4cBdFjddmOkk/f2M1vnBKSMo4/oxP+Nrypl8IGJ9BgPjzy21RxQVLIM54o3BRWQi5AFYf9rzAqcprjP/gWT4OwgKpeGvK5Y+DeGVFcFl5sbCbgHSLJs8bh3bPimIoRB3BjAPfeHxwsHTcQqAK9AkyctK4O/4qV/fCTpovTqmaB7NsHuGA+kvj8spZIrpqNdRDz+KDzEEFXVuT8tD7lU//kP7a7gaokTgo"
+  }
+}

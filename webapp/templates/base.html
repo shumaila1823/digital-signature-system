@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}DSCV{% endblock %} · Digital Signature &amp; Certificate Verification</title>
+<style>
+:root{--ink:#151a30;--muted:#5a6280;--line:#dcdfee;--bg:#f1f2f8;--card:#fff;--soft:#ebe7fb;--ok:#0f7a4f;--okbg:#dff3e8;--bad:#c22a1d;--badbg:#fde8e5;--accent:#5b3fd4;--accent2:#2f7df6;--code:#f0f2f9}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.hero{background:radial-gradient(900px 320px at 85% -10%,#7a5cff,transparent 60%),radial-gradient(700px 280px at 0 110%,#2f7df6,transparent 60%),#241a66;color:#fff;padding:22px 20px 58px}
+.hero .in{max-width:1000px;margin:0 auto}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.01em}.brand small{display:block;font-weight:500;font-size:12.5px;color:#cfc6ff;letter-spacing:.04em}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+nav a{color:#e7e3ff;text-decoration:none;padding:7px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.3);font-weight:600;font-size:14px}
+nav a:hover,nav a.on{background:#fff;color:#2a1f7a}
+main{min-width:0;max-width:1000px;margin:-34px auto 30px;padding:0 16px}
+.card{min-width:0;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 10px 30px -20px rgba(40,30,110,.45)}
+h1{font-size:25px;margin:0 0 8px;letter-spacing:-.01em}h2{font-size:18px;margin:0 0 10px}h3{font-size:15.5px;margin:0 0 6px}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:14px}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:9px;width:100%;background:#fff;color:var(--ink)}
+textarea{font-family:ui-monospace,Consolas,monospace;font-size:13px;min-height:130px}
+button,.btn{margin-top:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:9px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.verdict{padding:14px 16px;border-radius:10px;font-weight:800;font-size:19px}
+.ok{background:var(--okbg);color:var(--ok)}.bad{background:var(--badbg);color:var(--bad)}
+table{border-collapse:collapse;width:100%;table-layout:auto;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.note{color:var(--muted);font-size:13px}
+.warn{background:#fff7e0;border:1px solid #f0d58a;border-radius:10px;padding:10px 14px;font-size:13.5px}
+.what{overflow-wrap:anywhere;background:var(--soft);border-radius:10px;padding:10px 12px;margin:6px 0 10px;font-size:14px}
+code,.mono{background:var(--code);padding:1px 5px;border-radius:4px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;word-break:break-all}
+pre{white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere;background:var(--code);border:1px solid var(--line);border-radius:9px;padding:10px 12px;overflow:auto;font-size:12px;max-height:240px;margin:6px 0}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.step{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px}.step>div{min-width:0}
+.badge{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.flow div{background:var(--soft);border-radius:10px;padding:10px;font-size:13px}.flow b{display:block;color:var(--accent)}
+.hl{background:#ffc9c2;border-radius:2px}
+details summary{cursor:pointer;font-weight:700}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 14px;font-size:14px}.kv dt{color:var(--muted)}.kv dd{margin:0;overflow-wrap:anywhere}
+</style></head><body>
+<div class="hero"><div class="in"><div class="brand">Digital Signature &amp; Certificate Verification<small>Introduction to Cryptography · Artifact 2 · CASPAM / BZU</small></div>
+<nav>{% set p = request.path %}
+<a href="/" class="{{ 'on' if p=='/' }}">How it works</a><a href="/lab" class="{{ 'on' if p=='/lab' }}">Live lab</a><a href="/engine" class="{{ 'on' if p=='/engine' }}">Backend engine</a><a href="/sign" class="{{ 'on' if p=='/sign' }}">Sign file</a><a href="/verify" class="{{ 'on' if p=='/verify' }}">Verify file</a><a href="/directory" class="{{ 'on' if p=='/directory' }}">Trusted directory</a><a href="/elgamal" class="{{ 'on' if p=='/elgamal' }}">ElGamal</a></nav></div></div>
+<main>{% block body %}{% endblock %}
+<p class="note">Educational prototype (Introduction to Cryptography, Artifact 2). Certificates are a classroom trust model, not a production PKI.</p></main></body></html>

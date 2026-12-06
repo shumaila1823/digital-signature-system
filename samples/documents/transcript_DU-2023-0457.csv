@@ -1,0 +1,6 @@
+# SAMPLE TRANSCRIPT - SYNTHETIC DATA - NOT A REAL RECORD
+student_id,name,course,credit_hours,grade
+DU-2023-0457,Ayesha Example,MATH-4711 Real Analysis II,3,A-
+DU-2023-0457,Ayesha Example,MATH-4712 Introduction to Cryptography,3,A
+DU-2023-0457,Ayesha Example,MATH-4713 Numerical Analysis,3,B+
+DU-2023-0457,Ayesha Example,CS-4701 Machine Learning,3,A

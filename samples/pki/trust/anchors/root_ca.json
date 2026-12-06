@@ -1,0 +1,29 @@
+{
+  "cert_type": "classroom-certificate",
+  "version": 1,
+  "serial": "b7943167ba8c4e5a",
+  "subject": {
+    "common_name": "Demo University Classroom Root CA",
+    "organization": "Demo University",
+    "role": "Root Certification Authority"
+  },
+  "subject_key_id": "cad5a9f52d85fffa",
+  "subject_fingerprint_sha256": "cad5a9f52d85fffafb874a7fe017a1b8fc87861614be781534531af4ae5511ba",
+  "subject_public_key_pem": "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAlqE0BYFuSS/fUrMgiN//\nc2CBGqp5O9TVigRxtzPqz5yFLBDTb0wOYkpvqysgZTH+NLc6OxC7T9RCzyEoOiBZ\nQd8JJYNOmb0i63risf18+THO+v6ChPinAwL2/HCKxODi3S/BlPI+ITy0tytHnedo\nyRxU3hzc5pGu74IHjvtSkptYj9qWf3rGKCGT3tGmG5ZFO1WDiQkXnSDsq1vdRF9H\nk1Dr2agi7T706qNpuYA8UBl9zPvBjFCl69KhWCEoz6p9HzJMQpC/UJeie/FRUdsF\n6pscV8kBoCoee2mtXhHPTeaueVEdS74Bom/9MzL7bT5UcI8g+avIZYuPGdHaso8g\nk2ZdArIBBhBYACHHdgciDa1eu93PTH1D6kKwOoHzsZxFTUgppe+vBi423f3oNV1P\nsGquX/dNDc4QA5+Dag9pfC7qozFUD65WkbhWY6fsN7A5Mgt+pqpt39mZxxhVZlQL\n89asMJ0V/fiBGVg4PhPYkgPrm5cfy95DCQTdogufctgpAgMBAAE=\n-----END PUBLIC KEY-----\n",
+  "issuer": {
+    "common_name": "Demo University Classroom Root CA",
+    "organization": "Demo University",
+    "role": "Root Certification Authority"
+  },
+  "issuer_key_id": "cad5a9f52d85fffa",
+  "not_before": "2026-11-27T12:28:10Z",
+  "not_after": "2036-11-24T12:28:10Z",
+  "is_ca": true,
+  "key_usage": [
+    "cert-signing",
+    "crl-signing"
+  ],
+  "signature_algorithm": "RSA-PSS-SHA256",
+  "notice": "CLASSROOM TRUST MODEL - not a real certificate",
+  "signature_b64": "VmLBavfw2ShXYYzuF0KEaynw1FtnNQyglygZebUWxw3Roo1YFSSC6MWcrdpNVZg0qCd9s6y/hR3OmkBdWLrnFzrSQQy+xwQA5Y0Hn8nNqX+LhICjsuzFq5i1e9230aDrYPZm3Q3zMfNNkoJdvVm+F/OU0rOdb7PCO1rIb1maMPZXhOzuC3UVCprAbdY4n6d4WhOoLOurB7p0yHfUS/7U8WSgkKNYemMNgFrsh3VBPSRu/lyivAEVKwx9D9sN/MyglzKCgIKgaZpuphhiHLDNdQJEf+RZ++v8M+uSGU2lpevlVkLqQTZOTw2jPbz5q1V40OGOBBf9OpIl7tBtv+KElhJxjj5bt1oLd0u/NjhUceQNQz4AGkDAtRU3gwCSAa/qjsNaOgdZJYYSg+QlsR7SRMB7mKm7L876hh3WFkzY3N8oK2hdRPwJsEjYsh0DqvhIt4u54NUM57ADePrQoDotmha0aceCj2Lr4IyoIcGtwMX8B5mLxXLaOaDKcYyvVWt+"
+}

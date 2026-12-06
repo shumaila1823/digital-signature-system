@@ -1,0 +1,12 @@
+{
+  "record_type": "public-key-record",
+  "key_id": "7ef8fff3f68dd68b",
+  "fingerprint_sha256": "7ef8fff3f68dd68bf715e565aaedcd83b2b6595494c878dedd55c7950965ab70",
+  "owner": "Former Deputy Registrar",
+  "role": "Deputy Registrar (left office)",
+  "organization": "Demo University",
+  "algorithm": "RSA-PSS-SHA256",
+  "key_size": 3072,
+  "created_utc": "2026-11-27T12:28:11Z",
+  "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAl5UcK6wPh9LnnBYLpzw9\nRw+JIBB5IAMtcbmqPfD2lAAi98onmswr5oOyPSdqvjYCGuAX+vPTfu/3A76D6xa/\niA3HcW6YaH3EbQzaV38pdJC948hNVljl38As+bqjYWPmr6qQ+NbPXRCGjzEoh4m1\nYynbSI2QJmJWSXTvBpJvii5fMAFEniOtuU7e+UQ78BrXDehYyGrgWoKcpwDPNY+g\netDM+m8EjLMgu79UwMou0cciVWWoCyWfrNAMKx/IdE9Xq1wjePrRaTuhcR/79wnr\nTQTPafjZ3QzLs7rEJ8mHnX/MRE9d1Yr6jl/zafYaHVL3MSHeV/4yNy2z/QBzN6zf\n9SH4vziJWH1sPaHa2UgYO9R6/3gp5a8PcjFJ559La3VV4ELuSVUpcw0qfSSPLUDW\nxPgQPcuttQVUaJNLkWtF87B3rbQ8STTeoMxKTYyZsyOUN45DPqXVZsrkdbZK03xl\nsXuB77W5rxlEiuf4i+U+mt1D27A34S5dFU8DL/cJPGT9AgMBAAE=\n-----END PUBLIC KEY-----\n"
+}

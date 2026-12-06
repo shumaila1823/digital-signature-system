@@ -1,0 +1,17 @@
+flowchart TD
+  A([Document + .sig.json]) --> B{Container well-formed?<br/>JSON, fields, base64, algorithm}
+  B -- no --> M([INVALID: MALFORMED_SIGNATURE])
+  B -- yes --> C{Signer certificate for key_id<br/>in directory or embedded?}
+  C -- no --> U([INVALID: UNKNOWN_SIGNER])
+  C -- yes --> D{"RSA-PSS verify(pk, attributes, sigma)"}
+  D -- fails --> S([INVALID: SIGNATURE_INVALID / WRONG_KEY])
+  D -- ok --> E{SHA-256 of received bytes<br/>= signed hash?}
+  E -- no --> DM([INVALID: DOCUMENT_MODIFIED])
+  E -- yes --> F{Chain to pinned root?<br/>issuer signatures valid?}
+  F -- no --> CU([INVALID: CHAIN_UNTRUSTED / CERT_SIGNATURE_INVALID])
+  F -- yes --> G{Within validity period?<br/>key usage = document-signing?}
+  G -- no --> EX([INVALID: CERT_EXPIRED / CERT_WRONG_USAGE])
+  G -- yes --> H{CRL valid and serial not revoked?}
+  H -- revoked --> RV([INVALID: CERT_REVOKED])
+  H -- unknown --> RU([INVALID: REVOCATION_UNKNOWN])
+  H -- ok --> OK([VALID: integrity + key possession + certified identity])

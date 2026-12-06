@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}Verify{% endblock %}{% block body %}
+<div class="card"><h1>Verify a signed document</h1>
+<div class="what"><b>What the server does:</b> reads the .sig.json strictly, finds the signer certificate, checks the RSA-PSS signature with the public key, rehashes your document and compares, then follows the certificate chain to the pinned root and checks dates and revocation. The table below shows each check.</div>
+<form method="post" enctype="multipart/form-data">
+<label>Document (exact file that was signed)</label><input type="file" name="document">
+<label>Signature file (.sig.json)</label><input type="file" name="signature">
+<label>Trust source</label><select name="mode"><option value="trust">Trusted directory (certificate chain + CRL)</option><option value="record">Plain public-key record (no certificate)</option></select>
+<label>Public-key record (only for the second option)</label><input type="file" name="record">
+<button>Verify</button></form></div>
+{% if error %}<div class="card bad">{{ error }}</div>{% endif %}
+{% if report %}<div class="card">
+<div class="verdict {{ 'ok' if report.valid else 'bad' }}">{{ 'VALID' if report.valid else 'INVALID' }} · {{ report.code }}</div>
+<p>{{ report.message }}</p>
+{% if report.signer %}<p><b>Signer (claimed in signature):</b> {{ report.signer.common_name }} - {{ report.signer.role }} · key <code>{{ report.signer.key_id }}</code><br>
+<b>Document:</b> {{ report.document.filename }} · version {{ report.document.version }} · {{ report.document.size }} bytes</p>{% endif %}
+<table><tr><th>Check</th><th>Result</th><th>Detail</th></tr>
+{% for n,p,d in report.checks %}<tr><td>{{ n }}</td><td><span class="pill {{ 'ok' if p else 'bad' }}">{{ 'PASS' if p else 'FAIL' }}</span></td><td>{{ d }}</td></tr>{% endfor %}</table>
+<p class="note">Mathematical result: signature {{ 'verifies' if report.signature_valid else 'does not verify' }}; document hash {{ 'matches' if report.document_hash_matches else 'does not match' }}. Trust result: {{ report.trust_code }}.</p></div>{% endif %}
+{% endblock %}

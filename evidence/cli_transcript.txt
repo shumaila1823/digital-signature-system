@@ -1,0 +1,56 @@
+$ python -m dsigcert verify --doc samples/documents/degree_certificate_DU-2023-0457.pdf --sig samples/signatures/degree_certificate_DU-2023-0457.pdf.sig.json --trust samples/pki/trust
+RESULT: VALID  [VALID]
+  signed by 'Controller of Examinations' (Controller of Examinations, Demo University); chain verified up to pinned root: Demo University Classroom Root CA <- Examinations Office CA <- Controller of Examinations
+  Signer claimed : Controller of Examinations (Controller of Examinations), key_id a9cf953135dc92ec
+  Document       : degree_certificate_DU-2023-0457.pdf version v1, 2182 bytes
+  Checks:
+   [PASS] Signature container well-formed
+   [PASS] Signer certificate found - trusted directory
+   [PASS] Document SHA-256 matches signed hash
+   [PASS] Verification key id matches signer key id
+   [PASS] RSA-PSS signature verifies
+   [PASS] Certificate chain / validity / revocation - chain verified up to pinned root: Demo University Classroom Root CA <- Examinations Office CA <- Controller of Examinations
+  Note: a valid signature shows integrity and possession of the signing
+  key. It does not by itself prove real-world identity, intent or authority.
+(exit code 0)
+
+$ python -m dsigcert verify --doc samples/tampered/degree_certificate.BITFLIP.pdf --sig samples/signatures/degree_certificate_DU-2023-0457.pdf.sig.json --trust samples/pki/trust
+RESULT: INVALID  [DOCUMENT_MODIFIED]
+  the document bytes differ from the document that was signed
+  Signer claimed : Controller of Examinations (Controller of Examinations), key_id a9cf953135dc92ec
+  Document       : degree_certificate_DU-2023-0457.pdf version v1, 2182 bytes
+  Checks:
+   [PASS] Signature container well-formed
+   [PASS] Signer certificate found - trusted directory
+   [FAIL] Document SHA-256 matches signed hash - signed 65993d6148f0fcb1..., actual d281eaab0c1a3f55...
+   [PASS] Verification key id matches signer key id
+   [PASS] RSA-PSS signature verifies
+  Note: a valid signature shows integrity and possession of the signing
+  key. It does not by itself prove real-world identity, intent or authority.
+(exit code 1)
+
+$ python -m dsigcert inspect --sig samples/signatures/transcript_DU-2023-0457.csv.sig.json
+{
+  "signed_attributes": {
+    "format": "DSCV-SIG/1",
+    "algorithm": "RSA-PSS-SHA256",
+    "document": {
+      "filename": "transcript_DU-2023-0457.csv",
+      "size": 349,
+      "sha256": "359711c6215227aed0e2bcbbe29c357ca6a1c7e4fd5aac7135e101941d041693",
+      "version": "v3"
+    },
+    "signer": {
+      "key_id": "30079f7327024766",
+      "common_name": "Registrar",
+      "role": "Registrar",
+      "certificate_serial": "055abd3455235230"
+    },
+    "signed_at_utc": "2026-11-27T12:28:12Z"
+  },
+  "signature_b64": "BO8qd95RQz/MEpaP1iN2DdVpTi20PD4L...",
+  "certificate": {
+    "serial": "055abd3455235230",
+    "...": "(embedded)"
+  }
+}

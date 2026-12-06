@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}ElGamal{% endblock %}{% block body %}
+<div class="card"><h1>ElGamal signature calculator</h1>
+<p class="note">Defaults are Stinson Example 7.1. Change any value and press Calculate.</p>
+<form method="get"><div class="grid">
+<div><label>prime p</label><input name="p" value="{{ v.p }}"></div><div><label>generator α</label><input name="alpha" value="{{ v.alpha }}"></div>
+<div><label>private key a</label><input name="a" value="{{ v.a }}"></div><div><label>message x</label><input name="x" value="{{ v.x }}"></div><div><label>nonce k</label><input name="k" value="{{ v.k }}"></div></div>
+<button>Calculate</button></form></div>
+{% if err %}<div class="card bad">{{ err }}</div>{% endif %}
+{% if res %}<div class="card"><h2>Working</h2>
+<table><tr><th>Step</th><th>Computation</th><th>Value</th></tr>
+<tr><td>public key β</td><td>α<sup>a</sup> mod p = {{ v.alpha }}<sup>{{ v.a }}</sup> mod {{ v.p }}</td><td><b>{{ res.beta }}</b></td></tr>
+<tr><td>γ</td><td>α<sup>k</sup> mod p</td><td><b>{{ res.gamma }}</b></td></tr>
+<tr><td>k⁻¹</td><td>inverse of {{ v.k }} mod {{ res.m }} (extended Euclid)</td><td><b>{{ res.kinv }}</b></td></tr>
+<tr><td>δ</td><td>(x − aγ)·k⁻¹ mod (p−1)</td><td><b>{{ res.delta }}</b></td></tr>
+<tr><td>left side</td><td>β<sup>γ</sup>·γ<sup>δ</sup> mod p</td><td><b>{{ res.lhs }}</b></td></tr>
+<tr><td>right side</td><td>α<sup>x</sup> mod p</td><td><b>{{ res.rhs }}</b></td></tr></table>
+<div class="verdict {{ 'ok' if res.ok else 'bad' }}" style="margin-top:12px">{{ 'ACCEPT' if res.ok else 'REJECT' }}: signature on x = {{ v.x }} is (γ, δ) = ({{ res.gamma }}, {{ res.delta }})</div></div>{% endif %}
+<div class="warn">Toy sizes are for the algebra only. Reusing k for two messages reveals the private key: run <code>python -m dsigcert elgamal-demo</code> to see the attack.</div>
+{% endblock %}
