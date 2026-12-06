@@ -1,5 +1,6 @@
 {% extends "base.html" %}{% block title %}Sign{% endblock %}{% block body %}
 <div class="card"><h1>Sign a document</h1>
+<div class="what"><b>What the server does:</b> hashes your file with SHA-256, builds the signed attributes, turns them into canonical JSON bytes and signs them with RSA-PSS. Want to see each value? Use the <a href="/lab">Live lab</a>.</div>
 <form method="post" enctype="multipart/form-data">
 <label>Document</label><input type="file" name="document">
 <label>Signer</label><select name="signer">{% for s in signers %}<option value="{{ s.id }}">{{ s.owner }} - {{ s.role }}{% if not s.cert %} (no certificate){% endif %}</option>{% endfor %}</select>

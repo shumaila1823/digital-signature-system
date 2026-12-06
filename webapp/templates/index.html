@@ -1,8 +1,20 @@
 {% extends "base.html" %}{% block body %}
-<div class="card"><h1>Sign and verify official documents</h1>
-<p>An authorised signer signs a document with a private key (RSA-PSS, SHA-256). Anyone holding the document and its detached signature can verify it with the signer's public key, which is bound to the signer's name by a certificate from the classroom CA.</p>
-<ol><li><a href="/sign">Sign</a> a document with one of the sample signer keys (passphrase in README).</li>
-<li><a href="/verify">Verify</a> a document + <code>.sig.json</code> - try changing one character first.</li>
-<li>Inspect the <a href="/directory">trusted directory</a>: pinned root, certificates, revocation list.</li></ol></div>
-<div class="warn">A valid signature shows that the document is unchanged and was signed with a particular private key. It does not by itself prove who pressed the button, their intent, or legal authority - that depends on key enrolment and operational controls.</div>
+<div class="card"><h1>How a digital signature works, step by step</h1>
+<p>A signature proves that a document is unchanged and was signed by someone holding a particular private key. A certificate then ties that key to a name. This site runs the real code of the project, so you can try each step.</p>
+<div class="flow"><div><b>1 Hash</b>SHA-256 turns the document into a 256-bit fingerprint.</div><div><b>2 Attributes</b>Fingerprint, size, version, signer and time are put in one record.</div><div><b>3 Canonical JSON</b>The record becomes exact bytes: sorted keys, no spaces.</div><div><b>4 RSA-PSS sign</b>The private key signs those bytes with a random salt.</div><div><b>5 Package</b>Saved as <code>.sig.json</code> next to the document.</div><div><b>6 Verify</b>Public key, certificate chain and revocation list are checked.</div></div>
+<a class="btn" href="/lab">Open the live lab</a></div>
+<div class="grid">
+<div class="card"><h3>Live lab</h3><p class="note">Type your own text, sign it, tamper with it, and see every backend value and function call.</p><a href="/lab">Open →</a></div>
+<div class="card"><h3>Backend engine</h3><p class="note">Eight explained steps with real values, RSA-PSS padding taken apart, and a toy RSA calculator.</p><a href="/engine">Open →</a></div>
+<div class="card"><h3>Sign / Verify files</h3><p class="note">Use real files. Sign with a sample key, then verify the document and its .sig.json.</p><a href="/sign">Sign →</a> · <a href="/verify">Verify →</a></div>
+<div class="card"><h3>Trusted directory</h3><p class="note">The pinned root, issuing CA, signer certificates and revocation list.</p><a href="/directory">Inspect →</a></div>
+<div class="card"><h3>ElGamal calculator</h3><p class="note">Change p, α, a, x and k and watch the signature and its check recalculate.</p><a href="/elgamal">Try →</a></div></div>
+<div class="card"><h2>What happens on the server</h2>
+<table><tr><th>Action</th><th>Code that runs (project files)</th></tr>
+<tr><td>Hash and attributes</td><td><code>dsigcert/signer.py → build_signed_attributes</code></td></tr>
+<tr><td>Exact bytes</td><td><code>dsigcert/canonical.py → canonical_json</code></td></tr>
+<tr><td>RSA-PSS sign / verify</td><td><code>dsigcert/keys.py → rsa_pss_sign / rsa_pss_verify</code> (SHA-256, MGF1-SHA256, salt 32)</td></tr>
+<tr><td>Certificate chain, dates, revocation</td><td><code>dsigcert/trust.py → TrustStore.validate</code></td></tr>
+<tr><td>Final verdict and error codes</td><td><code>dsigcert/verifier.py → verify_with_truststore</code></td></tr></table></div>
+<div class="warn">A valid signature shows the document is unchanged and was signed with a particular private key. It does not by itself prove who pressed the button, their intent or legal authority.</div>
 {% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block title %}Backend engine{% endblock %}{% block body %}
+<div class="card"><h1>Backend engine: what really happens behind Sign</h1>
+<p class="note">Change the message, signer or version and press Run. The server signs with a real RSA key and shows the values it used at every step. Open "Behind the scenes" on any step for the technical detail.</p>
+<form method="get">
+<label>Message</label><textarea name="msg" style="min-height:70px">{{ form.msg }}</textarea>
+<div class="grid"><div><label>Signer</label><select name="signer">{% for s in signers %}<option value="{{ s.id }}" {{ 'selected' if s.id==form.signer }}>{{ s.owner }}{% if not s.cert %} (no certificate){% endif %}</option>{% endfor %}</select></div>
+<div><label>Version</label><input name="version" value="{{ form.version }}"></div>
+<div><label>Key passphrase (public test value)</label><input name="passphrase" value="{{ form.passphrase }}"></div></div>
+<label style="font-weight:500"><input type="checkbox" name="tamper" value="1" style="width:auto" {{ 'checked' if form.tamper }}> Tamper after signing (receiver gets the message with an extra "!")</label>
+<h2 style="margin-top:22px">Toy RSA by hand: change the numbers</h2>
+<p class="note">The same idea as RSA-PSS with tiny numbers. Real keys use primes of about 1024 bits each.</p>
+<div class="grid"><div><label>prime p</label><input name="rp" value="{{ request.args.get('rp','61') }}"></div><div><label>prime q</label><input name="rq" value="{{ request.args.get('rq','53') }}"></div><div><label>public e</label><input name="re" value="{{ request.args.get('re','17') }}"></div><div><label>hash value m</label><input name="rm" value="{{ request.args.get('rm','65') }}"></div><div><label>received m'</label><input name="rm2" value="{{ request.args.get('rm2','65') }}"></div></div>
+<button>Run</button></form></div>
+{% if error %}<div class="card bad">{{ error }}</div>{% endif %}
+{% for s in steps %}<div class="card step"><div class="badge">{{ s.n }}</div><div>
+<h3>{{ s.title }} {% if s.st %}<span class="pill {{ 'ok' if s.st=='ok' else 'bad' }}">{{ 'PASS' if s.st=='ok' else 'FAIL' }}</span>{% endif %}</h3>
+<p>{{ s.plain }}</p>{% if s.val %}<pre>{{ s.val|safe }}</pre>{% endif %}
+<details><summary>Behind the scenes</summary><p class="note">{{ s.tech|safe }}</p></details></div></div>{% endfor %}
+{% if final %}<div class="verdict {{ 'ok' if final.valid else 'bad' }}">Final verdict: {{ 'VALID' if final.valid else 'INVALID' }} ({{ final.code }})</div>
+<p class="note">Three questions: is it the same document, is the signature genuine, is the identity trusted?</p>{% endif %}
+<div class="card" style="margin-top:18px"><h2>Toy RSA working</h2>
+{% if rsa.err %}<p class="bad" style="padding:8px;border-radius:8px">{{ rsa.err }}</p>{% else %}
+<table><tr><th>Step</th><th>Computation</th><th>Value</th></tr>
+<tr><td>modulus n</td><td>p * q = {{ rsa.p }} * {{ rsa.q }}</td><td><b>{{ rsa.n }}</b></td></tr>
+<tr><td>phi(n)</td><td>(p-1)(q-1)</td><td><b>{{ rsa.phi }}</b></td></tr>
+<tr><td>private d</td><td>e<sup>-1</sup> mod phi: {{ rsa.e }} * {{ rsa.d }} = {{ rsa.e*rsa.d }} = 1 (mod {{ rsa.phi }})</td><td><b>{{ rsa.d }}</b></td></tr>
+<tr><td>sign sigma</td><td>m<sup>d</sup> mod n = {{ rsa.m }}<sup>{{ rsa.d }}</sup> mod {{ rsa.n }}</td><td><b>{{ rsa.s }}</b></td></tr>
+<tr><td>verify</td><td>sigma<sup>e</sup> mod n</td><td><b>{{ rsa.back }}</b></td></tr>
+<tr><td>compare</td><td>{{ rsa.back }} vs received m' = {{ rsa.m2 }}</td><td><b>{{ 'equal' if rsa.ok else 'different' }}</b></td></tr></table>
+<div class="verdict {{ 'ok' if rsa.ok else 'bad' }}" style="margin-top:10px">{{ 'ACCEPT' if rsa.ok else 'REJECT' }}</div>{% endif %}</div>
+{% endblock %}

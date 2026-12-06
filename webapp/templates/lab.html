@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% block title %}Live lab{% endblock %}{% block body %}
+<div class="card"><h1>Live lab: sign text, break it, verify it</h1>
+<p class="note">The server really signs what you type with a sample key, then verifies it against the trusted directory. Change any value and press Run to get new results.</p>
+<form method="post">
+<label>Document text (edit freely)</label><textarea name="text" spellcheck="false">{{ form.text }}</textarea>
+<div class="grid">
+<div><label>Signer</label><select name="signer">{% for s in signers %}<option value="{{ s.id }}" {{ 'selected' if s.id==form.signer }}>{{ s.owner }}{% if not s.cert %} (no certificate){% endif %}</option>{% endfor %}</select></div>
+<div><label>Key passphrase (public test value)</label><input name="passphrase" value="{{ form.passphrase }}"></div>
+<div><label>Document version</label><input name="version" value="{{ form.version }}"></div></div>
+<h3 style="margin-top:16px">Attack simulator (what the verifier receives)</h3>
+<label>Text the verifier receives (leave empty = same text. Change one letter to tamper)</label><textarea name="received" spellcheck="false" style="min-height:80px">{{ form.received }}</textarea>
+<label style="font-weight:500"><input type="checkbox" name="flip" style="width:auto" {{ 'checked' if form.flip }}> Flip one bit of the signature</label>
+<label style="font-weight:500"><input type="checkbox" name="relabel" style="width:auto" {{ 'checked' if form.relabel }}> Relabel the version as FINAL-v9 without re-signing</label>
+<button>Run: sign and verify</button></form></div>
+{% if error %}<div class="card bad">{{ error }}</div>{% endif %}
+{% if trace %}{% set t = trace %}{% set r = t.report %}
+<div class="card step"><div class="badge">1</div><div><h2>Hash the document</h2>
+<div class="what"><b>Backend:</b> <code>sha256_hex(doc_bytes)</code>. The {{ t.doc_len }} bytes go through SHA-256. Change one letter and about half of the 256 bits change.</div>
+<dl class="kv"><dt>Signed hash</dt><dd class="mono">{{ t.hash }}</dd><dt>Hash of what verifier got</dt><dd class="mono">{{ t.recv_hash }}</dd><dt>Bits that differ</dt><dd>{{ t.bits_diff }} of 256 {% if not t.tampered_text %}(text unchanged){% endif %}</dd></dl></div></div>
+<div class="card step"><div class="badge">2</div><div><h2>Build the signed attributes</h2>
+<div class="what"><b>Backend:</b> <code>build_signed_attributes()</code>. Hash, file size, version, signer key id, certificate serial and time go into one record, so all of them are protected.</div><pre>{{ t.attrs_json }}</pre></div></div>
+<div class="card step"><div class="badge">3</div><div><h2>Exact bytes (canonical JSON)</h2>
+<div class="what"><b>Backend:</b> <code>canonical_json()</code>. Keys sorted, no spaces, UTF-8. Signer and verifier get identical bytes from the same record ({{ t.canon_len }} bytes).</div><pre>{{ t.canon }}</pre></div></div>
+<div class="card step"><div class="badge">4</div><div><h2>RSA-PSS signature</h2>
+<div class="what"><b>Backend:</b> <code>rsa_pss_sign()</code>. SHA-256 of the bytes, plus 32 random salt bytes, is masked with MGF1 into an encoded message, then raised to the private exponent d mod n. A new salt each run means a new signature each run, all valid.</div>
+<dl class="kv"><dt>Modulus n</dt><dd>{{ t.n_bits }} bits</dd><dt>Public exponent e</dt><dd>{{ t.e }}</dd><dt>Signer key id</dt><dd class="mono">{{ t.key_id }}</dd><dt>Signature</dt><dd>{{ t.sig_len }} bytes</dd></dl><pre>{{ t.sig_hex }}</pre></div></div>
+<div class="card step"><div class="badge">5</div><div><h2>Package as .sig.json</h2>
+<div class="what"><b>Backend:</b> <code>sign_document()</code> returns this container. The document itself is not modified.</div><details><summary>Show the container</summary><pre>{{ t.container_json }}</pre></details></div></div>
+<div class="card step"><div class="badge">6</div><div><h2>Verify</h2>
+<div class="what"><b>Backend:</b> <code>verify_with_truststore()</code>: parse strictly, find the certificate, check RSA-PSS with the public key, compare document hash, then chain to the pinned root, dates, key usage and revocation (<code>TrustStore.validate</code>).</div>
+{% if t.tampered_text or t.flip or t.relabel %}<p class="note">Attacks applied: {% if t.tampered_text %}text edited. {% endif %}{% if t.flip %}signature bit flipped. {% endif %}{% if t.relabel %}version relabelled.{% endif %}</p>{% endif %}
+<div class="verdict {{ 'ok' if r.valid else 'bad' }}">{{ 'VALID' if r.valid else 'INVALID' }} · {{ r.code }}</div><p>{{ r.message }}</p>
+<table><tr><th>Check</th><th>Result</th><th>Detail</th></tr>{% for n,p,d in r.checks %}<tr><td>{{ n }}</td><td><span class="pill {{ 'ok' if p else 'bad' }}">{{ 'PASS' if p else 'FAIL' }}</span></td><td>{{ d }}</td></tr>{% endfor %}</table></div></div>
+{% endif %}
+{% endblock %}

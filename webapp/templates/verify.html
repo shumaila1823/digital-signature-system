@@ -1,5 +1,6 @@
 {% extends "base.html" %}{% block title %}Verify{% endblock %}{% block body %}
 <div class="card"><h1>Verify a signed document</h1>
+<div class="what"><b>What the server does:</b> reads the .sig.json strictly, finds the signer certificate, checks the RSA-PSS signature with the public key, rehashes your document and compares, then follows the certificate chain to the pinned root and checks dates and revocation. The table below shows each check.</div>
 <form method="post" enctype="multipart/form-data">
 <label>Document (exact file that was signed)</label><input type="file" name="document">
 <label>Signature file (.sig.json)</label><input type="file" name="signature">
