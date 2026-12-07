@@ -61,7 +61,20 @@ def test_web_app_verify_page():
         r = c.post("/verify", data={"document": (io.BytesIO(d.read()), "exam_notice.txt"),
                                     "signature": (io.BytesIO(g.read()), "x.sig.json"),
                                     "mode": "trust"}, content_type="multipart/form-data")
-    assert b"VALID" in r.data and b"INVALID" not in r.data
+    # the page now also lists sample scenarios (which mention INVALID codes), so check the verdict box itself
+    assert b'class="verdict ok">VALID' in r.data and b'class="verdict bad"' not in r.data
     r = c.post("/verify", data={"document": (io.BytesIO(b"x"), "a.txt"), "mode": "trust"},
                content_type="multipart/form-data")
     assert b"needs both" in r.data
+
+
+def test_web_app_sample_scenarios_and_pages():
+    sys.path.insert(0, os.path.join(ROOT, "webapp"))
+    import app as webapp
+    c = webapp.app.test_client()
+    for url in ("/", "/lab", "/how", "/sign", "/verify", "/directory", "/elgamal"):
+        assert c.get(url).status_code == 200, url
+    import scenarios
+    for sc in scenarios.SCENARIOS:
+        assert b"AS EXPECTED" in c.get("/verify?scenario=" + sc[0]).data, sc[0]
+    assert b"Private key recovered" in c.get("/elgamal").data

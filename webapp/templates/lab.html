@@ -1,5 +1,9 @@
 {% extends "base.html" %}{% block title %}Live lab{% endblock %}{% block body %}
-<div class="card"><h1>Live lab: sign text, break it, verify it</h1>
+<div class="flow2"><div class="st"><b><span class="num">1</span>Hash</b><p>The document is squeezed into a 256-bit fingerprint (SHA-256). Change one letter and the fingerprint changes completely.</p></div>
+<div class="st"><b><span class="num">2</span>Package</b><p>The fingerprint, signer, version and time are bundled as "signed attributes" in a fixed, canonical JSON format.</p></div>
+<div class="st"><b><span class="num">3</span>Sign</b><p>The signer's <i>private</i> key turns the package into a signature σ with RSA-PSS. Only the key owner can do this.</p></div>
+<div class="st"><b><span class="num">4</span>Verify</b><p>Anyone re-hashes the document and checks σ with the <i>public</i> key, then checks the certificate chain and revocation.</p></div></div>
+<div class="card"><h1>1 · Sign it, then attack it</h1>
 <p class="note">The server really signs what you type with a sample key, then verifies it against the trusted directory. Change any value and press Run to get new results.</p>
 <form method="post">
 <label>Document text (edit freely)</label><textarea name="text" spellcheck="false">{{ form.text }}</textarea>
@@ -30,6 +34,7 @@
 <div class="what"><b>Backend:</b> <code>verify_with_truststore()</code>: parse strictly, find the certificate, check RSA-PSS with the public key, compare document hash, then chain to the pinned root, dates, key usage and revocation (<code>TrustStore.validate</code>).</div>
 {% if t.tampered_text or t.flip or t.relabel %}<p class="note">Attacks applied: {% if t.tampered_text %}text edited. {% endif %}{% if t.flip %}signature bit flipped. {% endif %}{% if t.relabel %}version relabelled.{% endif %}</p>{% endif %}
 <div class="verdict {{ 'ok' if r.valid else 'bad' }}">{{ 'VALID' if r.valid else 'INVALID' }} · {{ r.code }}</div><p>{{ r.message }}</p>
+<div class="why {{ 'ok' if r.valid else 'bad' }}"><b>In plain words:</b> {{ why(r.code) }}</div>
 <table><tr><th>Check</th><th>Result</th><th>Detail</th></tr>{% for n,p,d in r.checks %}<tr><td>{{ n }}</td><td><span class="pill {{ 'ok' if p else 'bad' }}">{{ 'PASS' if p else 'FAIL' }}</span></td><td>{{ d }}</td></tr>{% endfor %}</table></div></div>
 {% endif %}
 {% endblock %}

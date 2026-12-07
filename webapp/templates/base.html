@@ -11,8 +11,8 @@ body{margin:0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
 nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 nav a{color:#e7e3ff;text-decoration:none;padding:7px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.3);font-weight:600;font-size:14px}
 nav a:hover,nav a.on{background:#fff;color:#2a1f7a}
-main{min-width:0;max-width:1000px;margin:-34px auto 30px;padding:0 16px}
-.card{min-width:0;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 10px 30px -20px rgba(40,30,110,.45)}
+main{max-width:1000px;margin:-34px auto 30px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 10px 30px -20px rgba(40,30,110,.45)}
 h1{font-size:25px;margin:0 0 8px;letter-spacing:-.01em}h2{font-size:18px;margin:0 0 10px}h3{font-size:15.5px;margin:0 0 6px}
 label{display:block;font-weight:600;margin:12px 0 4px;font-size:14px}
 input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:9px;width:100%;background:#fff;color:var(--ink)}
@@ -21,24 +21,42 @@ button,.btn{margin-top:16px;background:linear-gradient(135deg,var(--accent),var(
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .verdict{padding:14px 16px;border-radius:10px;font-weight:800;font-size:19px}
 .ok{background:var(--okbg);color:var(--ok)}.bad{background:var(--badbg);color:var(--bad)}
-table{border-collapse:collapse;width:100%;table-layout:auto;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 th{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
 .note{color:var(--muted);font-size:13px}
 .warn{background:#fff7e0;border:1px solid #f0d58a;border-radius:10px;padding:10px 14px;font-size:13.5px}
-.what{overflow-wrap:anywhere;background:var(--soft);border-radius:10px;padding:10px 12px;margin:6px 0 10px;font-size:14px}
+.what{background:var(--soft);border-radius:10px;padding:10px 12px;margin:6px 0 10px;font-size:14px}
 code,.mono{background:var(--code);padding:1px 5px;border-radius:4px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;word-break:break-all}
-pre{white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere;background:var(--code);border:1px solid var(--line);border-radius:9px;padding:10px 12px;overflow:auto;font-size:12px;max-height:240px;margin:6px 0}
+pre{background:var(--code);border:1px solid var(--line);border-radius:9px;padding:10px 12px;overflow:auto;font-size:12px;max-height:240px;margin:6px 0}
 .pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:700}
-.step{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px}.step>div{min-width:0}
+.step{display:grid;grid-template-columns:42px 1fr;gap:14px}
 .badge{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2))}
 .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
 .flow div{background:var(--soft);border-radius:10px;padding:10px;font-size:13px}.flow b{display:block;color:var(--accent)}
 .hl{background:#ffc9c2;border-radius:2px}
 details summary{cursor:pointer;font-weight:700}
-.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 14px;font-size:14px}.kv dt{color:var(--muted)}.kv dd{margin:0;overflow-wrap:anywhere}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:3px 14px;font-size:14px}.kv dt{color:var(--muted)}.kv dd{margin:0;overflow-wrap:anywhere}
+.eyebrow{font:12px ui-monospace,Consolas,monospace;color:#cfc6ff;letter-spacing:.04em;margin-bottom:6px}
+h1.main{font-size:clamp(28px,4.4vw,42px);font-weight:800;margin:0;line-height:1.05;letter-spacing:-.01em}
+.lede{max-width:64ch;color:#d9d3ff;margin:10px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chips span{font:12px ui-monospace,Consolas,monospace;padding:3px 10px;border:1px solid rgba(255,255,255,.35);border-radius:99px;color:#e7e3ff}
+.why{border-left:4px solid var(--accent);background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:14px}.why.ok{border-color:var(--ok);background:var(--okbg)}.why.bad{border-color:var(--bad);background:var(--badbg)}.why.warn{border-color:#b07a00;background:#fff7e0}
+.scen{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.scen a{display:flex;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);text-decoration:none;font-size:13.5px}
+.scen a:hover,.scen a.on{border-color:var(--accent);background:var(--soft)}
+.scen .id{font:12px ui-monospace,Consolas,monospace;color:var(--accent);padding-top:1px}.scen .exp{display:block;font:11px ui-monospace,Consolas,monospace;color:var(--muted);margin-top:2px}
+.stamp{font-weight:800;letter-spacing:.06em;padding:6px 16px;border:4px double currentColor;border-radius:6px;transform:rotate(-3deg);display:inline-block;text-transform:uppercase;font-size:26px}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.bad{background:var(--badbg);color:var(--bad)}
+.flow2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:18px}
+.flow2 .st{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.flow2 .st b{display:flex;align-items:center;gap:8px;margin-bottom:6px}.flow2 .num{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:inline-grid;place-items:center;font:700 13px ui-monospace,Consolas,monospace}.flow2 p{margin:0;font-size:13px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
 </style></head><body>
-<div class="hero"><div class="in"><div class="brand">Digital Signature &amp; Certificate Verification<small>Introduction to Cryptography · Artifact 2 · CASPAM / BZU</small></div>
+<div class="hero"><div class="in">
+<div class="eyebrow">Introduction to Cryptography · Artifact 2 · CASPAM / BZU</div>
+<h1 class="main">Signature Verification Lab</h1>
+<p class="lede">{% block lede %}Sign an official notice, then try to break it. Change one character, flip one bit, use the wrong key or revoke the signer, and watch the verifier catch each attack. The keys and signatures are real RSA-PSS operations computed by this server.{% endblock %}</p>
+<div class="chips"><span>RSA-PSS</span><span>SHA-256</span><span>MGF1 · salt 32</span><span>DSCV-SIG/1</span></div>
 <nav>{% set p = request.path %}
-<a href="/" class="{{ 'on' if p=='/' }}">How it works</a><a href="/lab" class="{{ 'on' if p=='/lab' }}">Live lab</a><a href="/engine" class="{{ 'on' if p=='/engine' }}">Backend engine</a><a href="/sign" class="{{ 'on' if p=='/sign' }}">Sign file</a><a href="/verify" class="{{ 'on' if p=='/verify' }}">Verify file</a><a href="/directory" class="{{ 'on' if p=='/directory' }}">Trusted directory</a><a href="/elgamal" class="{{ 'on' if p=='/elgamal' }}">ElGamal</a></nav></div></div>
+<a href="/" class="{{ 'on' if p in ('/','/lab') }}">Sign &amp; tamper</a><a href="/sign" class="{{ 'on' if p=='/sign' }}">Sign file</a><a href="/verify" class="{{ 'on' if p=='/verify' }}">Verify files</a><a href="/directory" class="{{ 'on' if p=='/directory' }}">Trusted directory</a><a href="/elgamal" class="{{ 'on' if p=='/elgamal' }}">ElGamal calculator</a><a href="/how" class="{{ 'on' if p=='/how' }}">How it works</a></nav></div></div>
 <main>{% block body %}{% endblock %}
 <p class="note">Educational prototype (Introduction to Cryptography, Artifact 2). Certificates are a classroom trust model, not a production PKI.</p></main></body></html>

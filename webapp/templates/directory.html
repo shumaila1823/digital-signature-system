@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% block title %}Directory{% endblock %}{% block body %}
-<div class="card"><h1>Trusted directory (classroom trust model)</h1><p class="note">{{ trust_dir }}</p>
+<div class="card"><h1>Trusted directory</h1><p class="note">Pinned root and certificates of the classroom PKI. Status is computed live from the certificate chain, validity dates and revocation lists.</p><p class="note">{{ trust_dir }}</p>
 <table><tr><th>Subject</th><th>Issuer</th><th>Serial / key id</th><th>Validity</th><th>Status</th></tr>
 {% for r in rows %}<tr><td><b>{{ r.cert.subject.common_name }}</b><br><span class="note">{{ r.cert.subject.role }}{% if r.cert.is_ca %} · CA{% endif %}</span></td>
 <td>{{ r.cert.issuer.common_name }}</td><td><code>{{ r.cert.serial }}</code><br><code>{{ r.cert.subject_key_id }}</code></td>

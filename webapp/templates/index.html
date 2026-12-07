@@ -1,20 +1,37 @@
-{% extends "base.html" %}{% block body %}
-<div class="card"><h1>How a digital signature works, step by step</h1>
-<p>A signature proves that a document is unchanged and was signed by someone holding a particular private key. A certificate then ties that key to a name. This site runs the real code of the project, so you can try each step.</p>
-<div class="flow"><div><b>1 Hash</b>SHA-256 turns the document into a 256-bit fingerprint.</div><div><b>2 Attributes</b>Fingerprint, size, version, signer and time are put in one record.</div><div><b>3 Canonical JSON</b>The record becomes exact bytes: sorted keys, no spaces.</div><div><b>4 RSA-PSS sign</b>The private key signs those bytes with a random salt.</div><div><b>5 Package</b>Saved as <code>.sig.json</code> next to the document.</div><div><b>6 Verify</b>Public key, certificate chain and revocation list are checked.</div></div>
-<a class="btn" href="/lab">Open the live lab</a></div>
-<div class="grid">
-<div class="card"><h3>Live lab</h3><p class="note">Type your own text, sign it, tamper with it, and see every backend value and function call.</p><a href="/lab">Open →</a></div>
-<div class="card"><h3>Backend engine</h3><p class="note">Eight explained steps with real values, RSA-PSS padding taken apart, and a toy RSA calculator.</p><a href="/engine">Open →</a></div>
-<div class="card"><h3>Sign / Verify files</h3><p class="note">Use real files. Sign with a sample key, then verify the document and its .sig.json.</p><a href="/sign">Sign →</a> · <a href="/verify">Verify →</a></div>
-<div class="card"><h3>Trusted directory</h3><p class="note">The pinned root, issuing CA, signer certificates and revocation list.</p><a href="/directory">Inspect →</a></div>
-<div class="card"><h3>ElGamal calculator</h3><p class="note">Change p, α, a, x and k and watch the signature and its check recalculate.</p><a href="/elgamal">Try →</a></div></div>
-<div class="card"><h2>What happens on the server</h2>
-<table><tr><th>Action</th><th>Code that runs (project files)</th></tr>
+{% extends "base.html" %}{% block title %}How it works{% endblock %}
+{% block lede %}What happens when you press Sign, what the verifier checks and in what order, and why a valid signature is not the same as knowing who signed.{% endblock %}
+{% block body %}
+<div class="grid2">
+<div>
+<div class="card"><h2>What happens when you press Sign</h2><table><tr><th>Step</th><th>Operation</th></tr>
+<tr><td><code>h</code></td><td>SHA-256 of the exact document bytes (256 bits)</td></tr>
+<tr><td><code>A</code></td><td>Signed attributes: format, algorithm, filename, size, <b>h</b>, version, signer key id, certificate serial, time</td></tr>
+<tr><td><code>bytes</code></td><td>Canonical JSON of A: sorted keys, no spaces, UTF-8, so signer and verifier hash identical bytes</td></tr>
+<tr><td><code>σ</code></td><td>RSA-PSS-Sign(sk, bytes), with SHA-256, MGF1-SHA256 and a random 32-byte salt</td></tr>
+<tr><td><code>.sig.json</code></td><td>{ signed_attributes: A, signature_b64: σ, certificate }, stored next to the document</td></tr></table></div>
+<div class="card"><h2>What the verifier checks, in order</h2><table><tr><th>Check</th><th>Fails with</th></tr>
+<tr><td>Container is valid JSON with the expected fields</td><td><code>MALFORMED_SIGNATURE</code></td></tr>
+<tr><td>A certificate exists for the signer's key id</td><td><code>UNKNOWN_SIGNER</code></td></tr>
+<tr><td>RSA-PSS verifies over the signed attributes</td><td><code>SIGNATURE_INVALID</code> / <code>WRONG_KEY</code></td></tr>
+<tr><td>SHA-256 of the received file equals h</td><td><code>DOCUMENT_MODIFIED</code></td></tr>
+<tr><td>Certificate chain reaches the pinned root</td><td><code>CHAIN_UNTRUSTED</code> / <code>CERT_SIGNATURE_INVALID</code></td></tr>
+<tr><td>Certificate in date, allowed to sign documents</td><td><code>CERT_EXPIRED</code> / <code>CERT_WRONG_USAGE</code></td></tr>
+<tr><td>Serial not on a valid revocation list</td><td><code>CERT_REVOKED</code> / <code>REVOCATION_UNKNOWN</code></td></tr></table></div>
+<div class="card"><h2>Where the code lives</h2><table><tr><th>Action</th><th>Project file</th></tr>
 <tr><td>Hash and attributes</td><td><code>dsigcert/signer.py → build_signed_attributes</code></td></tr>
 <tr><td>Exact bytes</td><td><code>dsigcert/canonical.py → canonical_json</code></td></tr>
-<tr><td>RSA-PSS sign / verify</td><td><code>dsigcert/keys.py → rsa_pss_sign / rsa_pss_verify</code> (SHA-256, MGF1-SHA256, salt 32)</td></tr>
-<tr><td>Certificate chain, dates, revocation</td><td><code>dsigcert/trust.py → TrustStore.validate</code></td></tr>
-<tr><td>Final verdict and error codes</td><td><code>dsigcert/verifier.py → verify_with_truststore</code></td></tr></table></div>
-<div class="warn">A valid signature shows the document is unchanged and was signed with a particular private key. It does not by itself prove who pressed the button, their intent or legal authority.</div>
+<tr><td>RSA-PSS sign / verify</td><td><code>dsigcert/keys.py</code></td></tr>
+<tr><td>Chain, dates, revocation</td><td><code>dsigcert/trust.py → TrustStore.validate</code></td></tr>
+<tr><td>Final verdict and codes</td><td><code>dsigcert/verifier.py → verify_with_truststore</code></td></tr></table></div></div>
+<div>
+<div class="card"><h2>Maths is not identity</h2>
+<p>A signature proves one thing: whoever made it held the private key matching the public key used to check it. An impostor can generate a key and call it "Controller of Examinations". Try it in the <a href="/lab">lab</a>: choose the impostor signer, or load scenario S12 and S13 in <a href="/verify">Verify files</a>. The maths passes with a plain key record, but only the certificate chain, issued by the Examinations Office CA and anchored in the pinned Demo University root, tells you whose key it is.</p>
+<p>Even a VALID result does not show who physically used the key, their intent, or their legal authority. Those depend on enrolment and office procedures.</p></div>
+<div class="card"><h2>RSA-PSS and ElGamal</h2><table><tr><th></th><th>RSA-PSS</th><th>ElGamal</th></tr>
+<tr><td>Hard problem</td><td>RSA / factoring n</td><td>Discrete log in Z*<sub>p</sub></td></tr>
+<tr><td>Signature</td><td>one value, 256–384 bytes</td><td>pair (γ, δ), about 2·|p| bits</td></tr>
+<tr><td>Randomness</td><td>salt; reuse is harmless</td><td>secret k; reuse leaks the key</td></tr>
+<tr><td>Verify cost</td><td>small e, very fast</td><td>three exponentiations</td></tr></table>
+<p class="note"><a href="/elgamal">Try the ElGamal calculator →</a></p></div>
+<div class="card"><h2>Classroom trust model</h2><p class="note">The certificates are simplified JSON records modelled on X.509 (RFC 5280), signed with RSA-PSS by the issuing CA. There is no trusted timestamp, so expiry and revocation are judged at verification time. This is an educational prototype, not a production PKI.</p></div></div></div>
 {% endblock %}
