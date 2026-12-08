@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% block title %}Backend engine{% endblock %}
-{% block lede %}What really happens behind the Sign button. Change the message, signer or version and every step re-runs on the server with real SHA-256 and RSA-PSS, showing the exact values it used. Press "Tamper after signing" to see what the receiver does when the message is altered in transit.{% endblock %}
+{% block intro_wrap %}<p class="tabintro">What really happens behind the Sign button. Change the message, signer or version and every step re-runs on the server with real SHA-256 and RSA-PSS, showing the exact values it used. Press "Tamper after signing" to see what the receiver does when the message is altered in transit.</p>{% endblock %}
 {% macro step(n, title, plain, tech, val, st) %}
 <div class="stepx {{ st or '' }}"><span class="num">{{ n }}</span><h3>{{ title }}{% if st %} <span class="pill {{ st }}">{{ 'PASS' if st=='ok' else 'FAIL' }}</span>{% endif %}</h3>
 <div class="body"><p class="plain">{{ plain }}</p>{% if val %}<div class="val">{{ val }}</div>{% endif %}<details><summary>Behind the scenes</summary><p>{{ tech|safe }}</p></details></div></div>

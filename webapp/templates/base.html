@@ -1,12 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{% block title %}DSCV{% endblock %} · Digital Signature &amp; Certificate Verification</title>
+<title>{% block title %}Lab{% endblock %} · Artifact 2 · Digital Signature &amp; Certificate Verification Lab</title>
 <style>
 :root{--ink:#151a30;--muted:#5a6280;--line:#dcdfee;--bg:#f1f2f8;--card:#fff;--soft:#ebe7fb;--ok:#0f7a4f;--okbg:#dff3e8;--bad:#c22a1d;--badbg:#fde8e5;--accent:#5b3fd4;--accent2:#2f7df6;--code:#f0f2f9}
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
 .hero{background:radial-gradient(900px 320px at 85% -10%,#7a5cff,transparent 60%),radial-gradient(700px 280px at 0 110%,#2f7df6,transparent 60%),#241a66;color:#fff;padding:22px 20px 58px}
 .hero .in{max-width:1000px;margin:0 auto}
+.hero{min-height:290px}@media(max-width:700px){.hero{min-height:0}}
+.tabintro{margin:0 0 14px;color:#fff;font-size:14.5px;background:rgba(36,26,102,.92);border-radius:12px;padding:11px 16px}
 .brand{font-weight:800;font-size:20px;letter-spacing:-.01em}.brand small{display:block;font-weight:500;font-size:12.5px;color:#cfc6ff;letter-spacing:.04em}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 nav a{color:#e7e3ff;text-decoration:none;padding:7px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.3);font-weight:600;font-size:14px}
@@ -52,11 +54,15 @@ h1.main{font-size:clamp(28px,4.4vw,42px);font-weight:800;margin:0;line-height:1.
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
 </style></head><body>
 <div class="hero"><div class="in">
-<div class="eyebrow">Introduction to Cryptography · Artifact 2 · CASPAM / BZU</div>
-<h1 class="main">Signature Verification Lab</h1>
-<p class="lede">{% block lede %}Sign an official notice, then try to break it. Change one character, flip one bit, use the wrong key or revoke the signer, and watch the verifier catch each attack. The keys and signatures are real RSA-PSS operations computed by this server.{% endblock %}</p>
+<div class="eyebrow">CASPAM BZU · Introduction to Cryptography · Artifact 2</div>
+<h1 class="main">Digital Signature &amp; Certificate Verification Lab</h1>
+<p class="lede">A web-based lab that demonstrates how digital signatures prove the authenticity and integrity of a message, and how certificates establish trust in a public key. Sign a notice, then try to break it, and watch the verifier catch each attack.</p>
 <div class="chips"><span>RSA-PSS</span><span>SHA-256</span><span>MGF1 · salt 32</span><span>DSCV-SIG/1</span></div>
 <nav>{% set p = request.path %}
 <a href="/" class="{{ 'on' if p in ('/','/lab') }}">Sign &amp; tamper</a><a href="/sign" class="{{ 'on' if p=='/sign' }}">Sign file</a><a href="/verify" class="{{ 'on' if p=='/verify' }}">Verify files</a><a href="/directory" class="{{ 'on' if p=='/directory' }}">Trusted directory</a><a href="/engine" class="{{ 'on' if p=='/engine' }}">Backend engine</a><a href="/elgamal" class="{{ 'on' if p=='/elgamal' }}">ElGamal calculator</a><a href="/how" class="{{ 'on' if p=='/how' }}">How it works</a></nav></div></div>
-<main>{% block body %}{% endblock %}
-<p class="note">Educational prototype (Introduction to Cryptography, Artifact 2). Certificates are a classroom trust model, not a production PKI.</p></main></body></html>
+<main>{% block intro_wrap %}{% endblock %}{% block body %}{% endblock %}
+<div class="card" style="margin-top:8px"><div class="grid">
+<div><h3>Team</h3><p style="margin:0;font-size:14px">Shumaila · BSM-23-29<br>Nimra Sharif · BSE-23-27<br>Azra Shahbaz · BSM-23-2263</p></div>
+<div><h3>Instructor</h3><p style="margin:0;font-size:14px">Dr Ahtsham-ul-haq Bokhari</p></div>
+<div><h3>Course</h3><p style="margin:0;font-size:14px">CASPAM BZU · Introduction to Cryptography · Artifact 2</p></div></div></div>
+<p class="note">Artifact 2 · Digital Signature &amp; Certificate Verification Lab · Shumaila, Nimra Sharif &amp; Azra Shahbaz. Educational prototype: certificates are a classroom trust model, not a production PKI.</p></main></body></html>

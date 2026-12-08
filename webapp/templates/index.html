@@ -1,6 +1,16 @@
 {% extends "base.html" %}{% block title %}How it works{% endblock %}
-{% block lede %}What happens when you press Sign, what the verifier checks and in what order, and why a valid signature is not the same as knowing who signed.{% endblock %}
+{% block intro_wrap %}<p class="tabintro">What happens when you press Sign, what the verifier checks and in what order, and why a valid signature is not the same as knowing who signed.</p>{% endblock %}
 {% block body %}
+<div class="card"><h2>About the artifact</h2>
+<p class="note" style="margin-top:0">A hands-on Digital Signature System built to explain and practise the core ideas of public-key cryptography. Instead of reading theory only, you can sign data, verify it, and see why tampering is detected immediately.</p>
+<div class="grid">
+<div><h3>Objective</h3><p class="note">Show how a sender signs a message with a private key and how any receiver verifies it with the matching public key, giving authentication, integrity and non-repudiation.</p></div>
+<div><h3>Problem it solves</h3><p class="note">Plain messages can be forged or altered in transit. Digital signatures and certificates let a receiver confirm who sent the data and that it was not changed.</p></div>
+<div><h3>Who it is for</h3><p class="note">Students and beginners in information security who want a practical, visual way to understand signing, verification and certificate trust.</p></div></div></div>
+<div class="card"><h2>Security goals demonstrated</h2><div class="grid">
+<div><h3>Authentication</h3><p class="note">Confirms who created the message.</p></div><div><h3>Integrity</h3><p class="note">Confirms the message was not altered.</p></div>
+<div><h3>Non-repudiation</h3><p class="note">The signer cannot deny having signed it.</p></div><div><h3>Trust</h3><p class="note">Certificates make public keys trustworthy.</p></div></div>
+<p class="note" style="margin-bottom:0">Concepts covered: hashing, key pairs, digital signatures, certificates, certificate verification and tamper detection. <a href="https://github.com/shumaila1823/digital-signature-system" target="_blank" rel="noopener">View on GitHub</a></p></div>
 <div class="grid2">
 <div>
 <div class="card"><h2>What happens when you press Sign</h2><table><tr><th>Step</th><th>Operation</th></tr>

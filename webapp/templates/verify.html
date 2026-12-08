@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% block title %}Verify{% endblock %}
-{% block lede %}Verify a document against its .sig.json, or load one of the sample scenarios below. Genuine files pass; every attack ends with its own error code showing which check caught it.{% endblock %}
+{% block intro_wrap %}<p class="tabintro">Verify a document against its .sig.json, or load one of the sample scenarios below. Genuine files pass; every attack ends with its own error code showing which check caught it.</p>{% endblock %}
 {% block body %}
 <div class="grid2">
 <div class="card"><h1>Verify a document and its .sig.json</h1>

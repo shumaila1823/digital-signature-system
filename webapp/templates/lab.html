@@ -5,7 +5,7 @@
 <div class="st"><b><span class="num">4</span>Verify</b><p>Anyone re-hashes the document and checks σ with the <i>public</i> key, then checks the certificate chain and revocation.</p></div></div>
 <div class="card"><h1>1 · Sign it, then attack it</h1>
 <p class="note">The server really signs what you type with a sample key, then verifies it against the trusted directory. Change any value and press Run to get new results.</p>
-<form method="post">
+<form method="post" action="/lab#result">
 <label>Document text (edit freely)</label><textarea name="text" spellcheck="false">{{ form.text }}</textarea>
 <div class="grid">
 <div><label>Signer</label><select name="signer">{% for s in signers %}<option value="{{ s.id }}" {{ 'selected' if s.id==form.signer }}>{{ s.owner }}{% if not s.cert %} (no certificate){% endif %}</option>{% endfor %}</select></div>
@@ -18,6 +18,14 @@
 <button>Run: sign and verify</button></form></div>
 {% if error %}<div class="card bad">{{ error }}</div>{% endif %}
 {% if trace %}{% set t = trace %}{% set r = t.report %}
+<div class="card" id="result"><h2>Result</h2>
+{% if t.tampered_text or t.flip or t.relabel %}<p class="note">Attacks applied: {% if t.tampered_text %}text edited. {% endif %}{% if t.flip %}signature bit flipped. {% endif %}{% if t.relabel %}version relabelled.{% endif %}</p>{% else %}<p class="note">No attack applied: the verifier received exactly what was signed.</p>{% endif %}
+<div class="verdict {{ 'ok' if r.valid else 'bad' }}">{{ 'VALID' if r.valid else 'INVALID' }} · {{ r.code }}</div>
+<p>{{ r.message[:1]|upper }}{{ r.message[1:] }}</p>
+<div class="why {{ 'ok' if r.valid else 'bad' }}"><b>In plain words:</b> {{ why(r.code) }}</div>
+<table><tr><th>Check</th><th>Result</th></tr>{% for n,p,d in r.checks %}<tr><td>{{ n }}</td><td><span class="pill {{ 'ok' if p else 'bad' }}">{{ 'PASS' if p else 'FAIL' }}</span></td></tr>{% endfor %}</table>
+<details style="margin-top:14px"><summary style="font-size:16px">Show the full process: all 6 steps and the values behind them</summary>
+<div style="margin-top:12px">
 <div class="card step"><div class="badge">1</div><div><h2>Hash the document</h2>
 <div class="what"><b>Backend:</b> <code>sha256_hex(doc_bytes)</code>. The {{ t.doc_len }} bytes go through SHA-256. Change one letter and about half of the 256 bits change.</div>
 <dl class="kv"><dt>Signed hash</dt><dd class="mono">{{ t.hash }}</dd><dt>Hash of what verifier got</dt><dd class="mono">{{ t.recv_hash }}</dd><dt>Bits that differ</dt><dd>{{ t.bits_diff }} of 256 {% if not t.tampered_text %}(text unchanged){% endif %}</dd></dl></div></div>
@@ -32,7 +40,8 @@
 <div class="what"><b>Backend:</b> <code>sign_document()</code> returns this container. The document itself is not modified.</div><details><summary>Show the container</summary><pre>{{ t.container_json }}</pre></details></div></div>
 <div class="card step"><div class="badge">6</div><div><h2>Verify</h2>
 <div class="what"><b>Backend:</b> <code>verify_with_truststore()</code>: parse strictly, find the certificate, check RSA-PSS with the public key, compare document hash, then chain to the pinned root, dates, key usage and revocation (<code>TrustStore.validate</code>).</div>
-{% if t.tampered_text or t.flip or t.relabel %}<p class="note">Attacks applied: {% if t.tampered_text %}text edited. {% endif %}{% if t.flip %}signature bit flipped. {% endif %}{% if t.relabel %}version relabelled.{% endif %}</p>{% endif %}
+{% if t.tampered_text or t.flip or t.relabel %}<p class="note">Attacks applied: {% if t.tampered_text %}text edited. </div></details></div>
+{% endif %}{% if t.flip %}signature bit flipped. {% endif %}{% if t.relabel %}version relabelled.{% endif %}</p>{% endif %}
 <div class="verdict {{ 'ok' if r.valid else 'bad' }}">{{ 'VALID' if r.valid else 'INVALID' }} · {{ r.code }}</div><p>{{ r.message }}</p>
 <div class="why {{ 'ok' if r.valid else 'bad' }}"><b>In plain words:</b> {{ why(r.code) }}</div>
 <table><tr><th>Check</th><th>Result</th><th>Detail</th></tr>{% for n,p,d in r.checks %}<tr><td>{{ n }}</td><td><span class="pill {{ 'ok' if p else 'bad' }}">{{ 'PASS' if p else 'FAIL' }}</span></td><td>{{ d }}</td></tr>{% endfor %}</table></div></div>
